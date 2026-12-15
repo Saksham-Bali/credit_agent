@@ -1,0 +1,47 @@
+{
+ "case_id": "H03",
+ "cik": 1639300,
+ "as_of": "2023-09-11",
+ "values": {
+  "revenue": {
+   "value": null,
+   "source": ""
+  },
+  "operating_income": {
+   "value": null,
+   "source": ""
+  },
+  "d_and_a": {
+   "value": null,
+   "source": ""
+  },
+  "interest_expense": {
+   "value": null,
+   "source": ""
+  },
+  "total_debt": {
+   "value": null,
+   "source": ""
+  },
+  "cash": {
+   "value": null,
+   "source": ""
+  },
+  "current_assets": {
+   "value": null,
+   "source": ""
+  },
+  "current_liabilities": {
+   "value": null,
+   "source": ""
+  },
+  "total_assets": {
+   "value": null,
+   "source": ""
+  },
+  "cfo": {
+   "value": null,
+   "source": ""
+  }
+ }
+}

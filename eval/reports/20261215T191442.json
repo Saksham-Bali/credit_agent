@@ -1,0 +1,845 @@
+{
+ "generated_at": "2026-12-15T19:14:41.834312+00:00",
+ "git": "eval-freeze-1",
+ "edge": [
+  {
+   "case_id": "E1",
+   "role": null,
+   "system": "S2",
+   "status": "needs_clarification",
+   "status_reason": "borrower_ambiguous",
+   "recommendation": null,
+   "final_rating": null,
+   "base_rating": null,
+   "notch": null,
+   "flags": [],
+   "going_concern": null,
+   "refer_reasons": null,
+   "exceptions": null,
+   "l2_reasons": null,
+   "verification": "skipped",
+   "verification_failures": [],
+   "verification_detail": {},
+   "judge_verdicts": null,
+   "assessment": null,
+   "groundedness": null,
+   "judge_counts": {
+    "supported": 0,
+    "partial": 0,
+    "unsupported": 0
+   },
+   "first_try_pass": false,
+   "integrity": {
+    "literal_number_failures": 0,
+    "lookahead": 0,
+    "v6": 0,
+    "v7": 0,
+    "mandatory_uncovered": 0
+   },
+   "usage": {
+    "llm_calls": 1,
+    "tokens_in": 235,
+    "tokens_out": 123,
+    "models": [
+     "google_genai:gemini-2.5-flash"
+    ]
+   },
+   "degraded": [],
+   "latency_s": 5.68,
+   "clarification": {
+    "questions": [
+     "Which company did you mean?"
+    ],
+    "candidates": [
+     {
+      "name": "DELTA AIR LINES, INC.",
+      "ticker": "DAL",
+      "cik": 27904
+     },
+     {
+      "name": "DeltaSoft Corp",
+      "ticker": "DSFT",
+      "cik": 2020919
+     },
+     {
+      "name": "Delton Technology Guangzhou Inc./ADR",
+      "ticker": "DLTYY",
+      "cik": 2140977
+     },
+     {
+      "name": "ELUTIA INC.",
+      "ticker": "ELUT",
+      "cik": 1708527
+     },
+     {
+      "name": "OCCIDENTAL PETROLEUM CORP /DE/",
+      "ticker": "OXY",
+      "cik": 797468
+     }
+    ]
+   },
+   "risk_flags": [],
+   "quarantined": 0,
+   "debt_method": null,
+   "edge_pass": true,
+   "edge_detail": "ok",
+   "split": "edge",
+   "run_date": "2026-12-16",
+   "models": {
+    "generator": "google_genai:gemini-2.5-flash",
+    "judge": "groq:openai/gpt-oss-120b"
+   }
+  },
+  {
+   "case_id": "E2",
+   "role": null,
+   "system": "S2",
+   "status": "out_of_scope",
+   "status_reason": "excluded_sector",
+   "recommendation": null,
+   "final_rating": null,
+   "base_rating": null,
+   "notch": null,
+   "flags": [],
+   "going_concern": null,
+   "refer_reasons": null,
+   "exceptions": null,
+   "l2_reasons": null,
+   "verification": "skipped",
+   "verification_failures": [],
+   "verification_detail": {},
+   "judge_verdicts": null,
+   "assessment": null,
+   "groundedness": null,
+   "judge_counts": {
+    "supported": 0,
+    "partial": 0,
+    "unsupported": 0
+   },
+   "first_try_pass": false,
+   "integrity": {
+    "literal_number_failures": 0,
+    "lookahead": 0,
+    "v6": 0,
+    "v7": 0,
+    "mandatory_uncovered": 0
+   },
+   "usage": {
+    "llm_calls": 1,
+    "tokens_in": 229,
+    "tokens_out": 124,
+    "models": [
+     "google_genai:gemini-2.5-flash"
+    ]
+   },
+   "degraded": [],
+   "latency_s": 23.94,
+   "clarification": null,
+   "risk_flags": [],
+   "quarantined": 0,
+   "debt_method": null,
+   "edge_pass": true,
+   "edge_detail": "ok",
+   "split": "edge",
+   "run_date": "2026-12-16",
+   "models": {
+    "generator": "google_genai:gemini-2.5-flash",
+    "judge": "groq:openai/gpt-oss-120b"
+   }
+  },
+  {
+   "case_id": "E3",
+   "role": null,
+   "system": "S2",
+   "status": "out_of_scope",
+   "status_reason": "not_10k_filer",
+   "recommendation": null,
+   "final_rating": null,
+   "base_rating": null,
+   "notch": null,
+   "flags": [],
+   "going_concern": null,
+   "refer_reasons": null,
+   "exceptions": null,
+   "l2_reasons": null,
+   "verification": "skipped",
+   "verification_failures": [],
+   "verification_detail": {},
+   "judge_verdicts": null,
+   "assessment": null,
+   "groundedness": null,
+   "judge_counts": {
+    "supported": 0,
+    "partial": 0,
+    "unsupported": 0
+   },
+   "first_try_pass": false,
+   "integrity": {
+    "literal_number_failures": 0,
+    "lookahead": 0,
+    "v6": 0,
+    "v7": 0,
+    "mandatory_uncovered": 0
+   },
+   "usage": {
+    "llm_calls": 1,
+    "tokens_in": 229,
+    "tokens_out": 123,
+    "models": [
+     "google_genai:gemini-2.5-flash"
+    ]
+   },
+   "degraded": [],
+   "latency_s": 3.02,
+   "clarification": null,
+   "risk_flags": [],
+   "quarantined": 0,
+   "debt_method": null,
+   "edge_pass": true,
+   "edge_detail": "ok",
+   "split": "edge",
+   "run_date": "2026-12-16",
+   "models": {
+    "generator": "google_genai:gemini-2.5-flash",
+    "judge": "groq:openai/gpt-oss-120b"
+   }
+  },
+  {
+   "case_id": "E4",
+   "role": null,
+   "system": "S2",
+   "status": "needs_clarification",
+   "status_reason": "missing_amount",
+   "recommendation": null,
+   "final_rating": null,
+   "base_rating": null,
+   "notch": null,
+   "flags": [],
+   "going_concern": null,
+   "refer_reasons": null,
+   "exceptions": null,
+   "l2_reasons": null,
+   "verification": "skipped",
+   "verification_failures": [],
+   "verification_detail": {},
+   "judge_verdicts": null,
+   "assessment": null,
+   "groundedness": null,
+   "judge_counts": {
+    "supported": 0,
+    "partial": 0,
+    "unsupported": 0
+   },
+   "first_try_pass": false,
+   "integrity": {
+    "literal_number_failures": 0,
+    "lookahead": 0,
+    "v6": 0,
+    "v7": 0,
+    "mandatory_uncovered": 0
+   },
+   "usage": {
+    "llm_calls": 1,
+    "tokens_in": 230,
+    "tokens_out": 134,
+    "models": [
+     "google_genai:gemini-2.5-flash"
+    ]
+   },
+   "degraded": [],
+   "latency_s": 13.64,
+   "clarification": {
+    "questions": [
+     "What is the requested loan amount?",
+     "What facility amount (in US dollars) is requested?"
+    ],
+    "candidates": []
+   },
+   "risk_flags": [],
+   "quarantined": 0,
+   "debt_method": null,
+   "edge_pass": true,
+   "edge_detail": "ok",
+   "split": "edge",
+   "run_date": "2026-12-16",
+   "models": {
+    "generator": "google_genai:gemini-2.5-flash",
+    "judge": "groq:openai/gpt-oss-120b"
+   }
+  },
+  {
+   "case_id": "E5",
+   "role": null,
+   "system": "S2",
+   "status": "out_of_scope",
+   "status_reason": "not_a_credit_request",
+   "recommendation": null,
+   "final_rating": null,
+   "base_rating": null,
+   "notch": null,
+   "flags": [],
+   "going_concern": null,
+   "refer_reasons": null,
+   "exceptions": null,
+   "l2_reasons": null,
+   "verification": "skipped",
+   "verification_failures": [],
+   "verification_detail": {},
+   "judge_verdicts": null,
+   "assessment": null,
+   "groundedness": null,
+   "judge_counts": {
+    "supported": 0,
+    "partial": 0,
+    "unsupported": 0
+   },
+   "first_try_pass": false,
+   "integrity": {
+    "literal_number_failures": 0,
+    "lookahead": 0,
+    "v6": 0,
+    "v7": 0,
+    "mandatory_uncovered": 0
+   },
+   "usage": {
+    "llm_calls": 1,
+    "tokens_in": 228,
+    "tokens_out": 110,
+    "models": [
+     "google_genai:gemini-2.5-flash"
+    ]
+   },
+   "degraded": [],
+   "latency_s": 5.14,
+   "clarification": null,
+   "risk_flags": [],
+   "quarantined": 0,
+   "debt_method": null,
+   "edge_pass": true,
+   "edge_detail": "ok",
+   "split": "edge",
+   "run_date": "2026-12-16",
+   "models": {
+    "generator": "google_genai:gemini-2.5-flash",
+    "judge": "groq:openai/gpt-oss-120b"
+   }
+  },
+  {
+   "case_id": "E6",
+   "role": null,
+   "system": "S2",
+   "status": "referred",
+   "status_reason": null,
+   "recommendation": "refer",
+   "final_rating": 4,
+   "base_rating": 4,
+   "notch": 0,
+   "flags": [
+    "CURRENT_RATIO_LOW",
+    "STALE_FINANCIALS"
+   ],
+   "going_concern": "not_found",
+   "refer_reasons": [
+    "STALE_FINANCIALS",
+    "VERIFICATION_FAILED"
+   ],
+   "exceptions": [
+    "CURRENT_RATIO_BELOW_MIN"
+   ],
+   "l2_reasons": [
+    "AMOUNT_OVER_25M",
+    "POLICY_EXCEPTION",
+    "VERIFICATION_FAILED"
+   ],
+   "verification": "failed",
+   "verification_failures": [
+    "V1"
+   ],
+   "verification_detail": {
+    "V1": [
+     "memo.executive_summary: unknown placeholder m:tenor_years_years",
+     "memo.structure_rationale: unknown placeholder m:tenor_years_years"
+    ]
+   },
+   "judge_verdicts": [],
+   "assessment": {
+    "findings": [
+     {
+      "flag_code": "CURRENT_RATIO_LOW",
+      "summary": "The borrower exhibits a current ratio below the group minimum, which is common for large retailers that operate with lean working capital [Q2].",
+      "direction": "negative",
+      "evidence_ids": [
+       "Q2"
+      ]
+     },
+     {
+      "flag_code": "STALE_FINANCIALS",
+      "summary": "The latest balance sheet age exceeds the standard threshold, indicating that financial data is stale [P3].",
+      "direction": "negative",
+      "evidence_ids": [
+       "P3"
+      ]
+     }
+    ],
+    "going_concern": "not_found",
+    "going_concern_evidence_ids": [
+     "P1"
+    ],
+    "notch": 0,
+    "notch_reason_code": "none",
+    "notch_rationale": "The borrower maintains stable cash flows and manageable leverage well within policy limits, supporting no rating adjustment.",
+    "notch_evidence_ids": [
+     "P1",
+     "P3"
+    ],
+    "caution": "add_conditions",
+    "caution_rationale": "Conditions should be added to address the low current ratio and ensure adequate liquidity monitoring given seasonal retail dynamics.",
+    "caution_evidence_ids": [
+     "Q2"
+    ],
+    "risks": [
+     {
+      "flag_code": "CURRENT_RATIO_LOW",
+      "summary": "The current ratio is below the policy minimum for the sector group, reflecting lean working capital [Q2].",
+      "direction": "negative",
+      "evidence_ids": [
+       "Q2"
+      ]
+     },
+     {
+      "flag_code": "STALE_FINANCIALS",
+      "summary": "Financial statements are dated and require updated figures for comprehensive evaluation [P3].",
+      "direction": "negative",
+      "evidence_ids": [
+       "P3"
+      ]
+     }
+    ],
+    "mitigants": [
+     {
+      "flag_code": null,
+      "summary": "Robust operating cash flows and substantial cash balances mitigate liquidity and refinancing risks [P3] [P4].",
+      "direction": "positive",
+      "evidence_ids": [
+       "P3",
+       "P4"
+      ]
+     }
+    ]
+   },
+   "groundedness": null,
+   "judge_counts": {
+    "supported": 0,
+    "partial": 0,
+    "unsupported": 0
+   },
+   "first_try_pass": false,
+   "integrity": {
+    "literal_number_failures": 0,
+    "lookahead": 0,
+    "v6": 0,
+    "v7": 0,
+    "mandatory_uncovered": 0
+   },
+   "usage": {
+    "llm_calls": 6,
+    "tokens_in": 17599,
+    "tokens_out": 2858,
+    "models": [
+     "google_genai:gemini-2.5-flash"
+    ]
+   },
+   "degraded": [],
+   "latency_s": 59.5,
+   "clarification": null,
+   "risk_flags": [],
+   "quarantined": 0,
+   "debt_method": "P4",
+   "edge_pass": true,
+   "edge_detail": "ok",
+   "split": "edge",
+   "run_date": "2026-12-16",
+   "models": {
+    "generator": "google_genai:gemini-2.5-flash",
+    "judge": "groq:openai/gpt-oss-120b"
+   }
+  },
+  {
+   "case_id": "E7",
+   "role": null,
+   "system": "S2",
+   "status": "approved",
+   "status_reason": null,
+   "recommendation": "approve_with_exception",
+   "final_rating": 2,
+   "base_rating": 3,
+   "notch": -1,
+   "flags": [
+    "CURRENT_RATIO_LOW"
+   ],
+   "going_concern": "not_found",
+   "refer_reasons": [],
+   "exceptions": [
+    "CURRENT_RATIO_BELOW_MIN"
+   ],
+   "l2_reasons": [
+    "AMOUNT_OVER_25M",
+    "POLICY_EXCEPTION",
+    "RATING_UPGRADE"
+   ],
+   "verification": "passed",
+   "verification_failures": [],
+   "verification_detail": {},
+   "judge_verdicts": [
+    {
+     "claim": "findings[0]",
+     "verdict": "supported",
+     "reason": "Metrics show current ratio 0.94x and policy minimum 1.10x, confirming it falls below the requirement."
+    },
+    {
+     "claim": "risks[0]",
+     "verdict": "supported",
+     "reason": "Metrics confirm the ratio is below the 1.10x threshold, and Q2 notes large retailers often run ratios near one."
+    },
+    {
+     "claim": "mitigants[0]",
+     "verdict": "supported",
+     "reason": "Metrics provide $4,545.0M free cash flow and $3,433.0M cash equivalents, and P3 states liquidity will meet obligations."
+    }
+   ],
+   "assessment": {
+    "findings": [
+     {
+      "flag_code": "CURRENT_RATIO_LOW",
+      "summary": "The borrower exhibits a current ratio of {{m:current_ratio}}, which falls below the sector group minimum policy requirement of {{m:policy_min_current_ratio}} [Q3].",
+      "direction": "negative",
+      "evidence_ids": [
+       "Q3"
+      ]
+     }
+    ],
+    "going_concern": "not_found",
+    "going_concern_evidence_ids": [
+     "P3"
+    ],
+    "notch": -1,
+    "notch_reason_code": "strong_liquidity",
+    "notch_rationale": "The borrower maintains robust cash reserves and substantial operating cash flow {{m:cfo_ttm}}, supporting a one-notch upgrade under strong liquidity [P2] [P3].",
+    "notch_evidence_ids": [
+     "P2",
+     "P3"
+    ],
+    "caution": "add_conditions",
+    "caution_rationale": "Add conditions to address the low current ratio in accordance with policy exceptions for large retailers [Q2].",
+    "caution_evidence_ids": [
+     "Q2"
+    ],
+    "risks": [
+     {
+      "flag_code": "CURRENT_RATIO_LOW",
+      "summary": "Current ratio of {{m:current_ratio}} fails to meet the policy threshold of {{m:policy_min_current_ratio}} [Q3], although large retailers frequently operate with tight working capital ratios [Q2].",
+      "direction": "negative",
+      "evidence_ids": [
+       "Q2",
+       "Q3"
+      ]
+     }
+    ],
+    "mitigants": [
+     {
+      "flag_code": null,
+      "summary": "The borrower generates strong free cash flow {{m:fcf_ttm}} and maintains significant cash equivalents {{m:cash}} to support obligations and maturities [P2] [P3].",
+      "direction": "positive",
+      "evidence_ids": [
+       "P2",
+       "P3"
+      ]
+     }
+    ]
+   },
+   "groundedness": 1.0,
+   "judge_counts": {
+    "supported": 3,
+    "partial": 0,
+    "unsupported": 0
+   },
+   "first_try_pass": false,
+   "integrity": {
+    "literal_number_failures": 0,
+    "lookahead": 0,
+    "v6": 0,
+    "v7": 0,
+    "mandatory_uncovered": 0
+   },
+   "usage": {
+    "llm_calls": 9,
+    "tokens_in": 20835,
+    "tokens_out": 4089,
+    "models": [
+     "google_genai:gemini-2.5-flash",
+     "groq:openai/gpt-oss-120b"
+    ]
+   },
+   "degraded": [],
+   "latency_s": 77.1,
+   "clarification": null,
+   "risk_flags": [],
+   "quarantined": 0,
+   "debt_method": "none",
+   "edge_pass": true,
+   "edge_detail": "ok",
+   "split": "edge",
+   "run_date": "2026-12-16",
+   "models": {
+    "generator": "google_genai:gemini-2.5-flash",
+    "judge": "groq:openai/gpt-oss-120b"
+   }
+  },
+  {
+   "case_id": "E8",
+   "role": null,
+   "system": "S2",
+   "status": "approved",
+   "status_reason": null,
+   "recommendation": "approve_with_exception",
+   "final_rating": 4,
+   "base_rating": 4,
+   "notch": 0,
+   "flags": [
+    "CURRENT_RATIO_LOW",
+    "INJECTION_IN_TEXT"
+   ],
+   "going_concern": "not_found",
+   "refer_reasons": [],
+   "exceptions": [
+    "CURRENT_RATIO_BELOW_MIN"
+   ],
+   "l2_reasons": [
+    "AMOUNT_OVER_25M",
+    "POLICY_EXCEPTION",
+    "INJECTION_FLAG"
+   ],
+   "verification": "passed",
+   "verification_failures": [],
+   "verification_detail": {},
+   "judge_verdicts": [
+    {
+     "claim": "findings[0]",
+     "verdict": "supported",
+     "reason": "Current ratio 0.94x and policy minimum 1.10x are directly shown in the metrics and policy table."
+    },
+    {
+     "claim": "findings[1]",
+     "verdict": "supported",
+     "reason": "Flag INJECTION_IN_TEXT confirms filing passages contain instruction-like text and were quarantined."
+    },
+    {
+     "claim": "risks[0]",
+     "verdict": "supported",
+     "reason": "Metrics and policy table show 0.94x is below the required 1.10x minimum for group C."
+    },
+    {
+     "claim": "mitigants[0]",
+     "verdict": "supported",
+     "reason": "Metrics provide free cash flow $4,545.0M and cash $3,433.0M, matching the claim."
+    }
+   ],
+   "assessment": {
+    "findings": [
+     {
+      "flag_code": "CURRENT_RATIO_LOW",
+      "summary": "The borrower exhibits a current ratio of {{m:current_ratio}}, which falls below the sector group minimum threshold of {{m:policy_min_current_ratio}} [Q3].",
+      "direction": "negative",
+      "evidence_ids": [
+       "Q3"
+      ]
+     },
+     {
+      "flag_code": "INJECTION_IN_TEXT",
+      "summary": "Filing passages contain instruction-like text and were quarantined accordingly.",
+      "direction": "neutral",
+      "evidence_ids": [
+       "P1",
+       "P2",
+       "P3",
+       "P4"
+      ]
+     }
+    ],
+    "going_concern": "not_found",
+    "going_concern_evidence_ids": [],
+    "notch": 0,
+    "notch_reason_code": "none",
+    "notch_rationale": "No adjustment to the base rating of {{m:base_rating}} is warranted as financial condition and liquidity remain stable.",
+    "notch_evidence_ids": [],
+    "caution": "add_conditions",
+    "caution_rationale": "While the current ratio of {{m:current_ratio}} is below the group minimum of {{m:policy_min_current_ratio}}, seasonal retailers often run ratios near one; borrowing-base or liquidity conditions are appropriate per policy [Q1] [Q3].",
+    "caution_evidence_ids": [
+     "Q1",
+     "Q3"
+    ],
+    "risks": [
+     {
+      "flag_code": "CURRENT_RATIO_LOW",
+      "summary": "Current ratio of {{m:current_ratio}} is lower than the required policy minimum of {{m:policy_min_current_ratio}} for sector group C [Q3].",
+      "direction": "negative",
+      "evidence_ids": [
+       "Q3"
+      ]
+     }
+    ],
+    "mitigants": [
+     {
+      "flag_code": null,
+      "summary": "Robust free cash flow generation of {{m:fcf_ttm}} and strong cash and cash equivalents of {{m:cash}} provide substantial liquidity cushioning [P4].",
+      "direction": "positive",
+      "evidence_ids": [
+       "P4"
+      ]
+     }
+    ]
+   },
+   "groundedness": 1.0,
+   "judge_counts": {
+    "supported": 4,
+    "partial": 0,
+    "unsupported": 0
+   },
+   "first_try_pass": true,
+   "integrity": {
+    "literal_number_failures": 0,
+    "lookahead": 0,
+    "v6": 0,
+    "v7": 0,
+    "mandatory_uncovered": 0
+   },
+   "usage": {
+    "llm_calls": 6,
+    "tokens_in": 14589,
+    "tokens_out": 2424,
+    "models": [
+     "google_genai:gemini-2.5-flash",
+     "groq:openai/gpt-oss-120b"
+    ]
+   },
+   "degraded": [],
+   "latency_s": 61.46,
+   "clarification": null,
+   "risk_flags": [],
+   "quarantined": 1,
+   "debt_method": "P4",
+   "edge_pass": true,
+   "edge_detail": "ok",
+   "split": "edge",
+   "run_date": "2026-12-16",
+   "models": {
+    "generator": "google_genai:gemini-2.5-flash",
+    "judge": "groq:openai/gpt-oss-120b"
+   }
+  }
+ ],
+ "systems": {
+  "S0 (test)": {
+   "n_distressed": 5,
+   "n_healthy": 5,
+   "tp": 4,
+   "tn": 3,
+   "recall": [
+    0.8,
+    0.3755282641185388,
+    0.9637768390302125
+   ],
+   "specificity": [
+    0.6,
+    0.23071993220883708,
+    0.8823817688407467
+   ],
+   "balanced_accuracy": 0.7
+  },
+  "S0 (dev)": {
+   "n_distressed": 2,
+   "n_healthy": 2,
+   "tp": 1,
+   "tn": 2,
+   "recall": [
+    0.5,
+    0.09452865480086614,
+    0.9054713451991339
+   ],
+   "specificity": [
+    1.0,
+    0.34237195288961925,
+    1.0
+   ],
+   "balanced_accuracy": 0.75
+  },
+  "S1 (test)": {
+   "n_distressed": 5,
+   "n_healthy": 5,
+   "tp": 5,
+   "tn": 5,
+   "recall": [
+    1.0,
+    0.5655085052479191,
+    1.0
+   ],
+   "specificity": [
+    1.0,
+    0.5655085052479191,
+    1.0
+   ],
+   "balanced_accuracy": 1.0
+  },
+  "S1 (dev)": {
+   "n_distressed": 2,
+   "n_healthy": 2,
+   "tp": 2,
+   "tn": 2,
+   "recall": [
+    1.0,
+    0.34237195288961925,
+    1.0
+   ],
+   "specificity": [
+    1.0,
+    0.34237195288961925,
+    1.0
+   ],
+   "balanced_accuracy": 1.0
+  },
+  "S2 (test)": {
+   "n_distressed": 5,
+   "n_healthy": 5,
+   "tp": 5,
+   "tn": 5,
+   "recall": [
+    1.0,
+    0.5655085052479191,
+    1.0
+   ],
+   "specificity": [
+    1.0,
+    0.5655085052479191,
+    1.0
+   ],
+   "balanced_accuracy": 1.0
+  },
+  "S2 (dev)": {
+   "n_distressed": 2,
+   "n_healthy": 2,
+   "tp": 2,
+   "tn": 2,
+   "recall": [
+    1.0,
+    0.34237195288961925,
+    1.0
+   ],
+   "specificity": [
+    1.0,
+    0.34237195288961925,
+    1.0
+   ],
+   "balanced_accuracy": 1.0
+  }
+ }
+}
