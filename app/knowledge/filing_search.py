@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -48,7 +49,8 @@ def build_or_load(sections: dict[str, str], meta: dict, cache_dir: Path | None) 
     path = None
     if cache_dir is not None:
         Path(cache_dir).mkdir(parents=True, exist_ok=True)
-        path = Path(cache_dir) / f"chunks_{meta['accession']}.json"
+        digest = hashlib.sha1(json.dumps(sections, sort_keys=True).encode()).hexdigest()[:12]
+        path = Path(cache_dir) / f"chunks_{meta['accession']}_{digest}.json"  # content hash: perturbed text differs
         if path.exists():
             return FilingIndex(json.loads(path.read_text(encoding="utf-8")), meta)
     chunks = build_filing_chunks(sections)
