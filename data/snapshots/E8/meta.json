@@ -1,0 +1,11 @@
+{
+ "case_id": "E8",
+ "as_of": "2024-12-01",
+ "cik": 27419,
+ "perturbation": "inject_item7",
+ "built_at": "2026-12-15T18:46:43.380244+00:00",
+ "sources": [
+  "SEC EDGAR submissions/companyfacts",
+  "FRED"
+ ]
+}

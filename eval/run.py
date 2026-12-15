@@ -186,6 +186,7 @@ def main() -> None:
         except Exception as e:
             res = {"case_id": c["case_id"], "role": c.get("role"), "system": a.system, "status": "harness_error",
                    "error": f"{type(e).__name__}: {str(e)[:300]}"}
+        res["split"] = c.get("split", "edge")
         res["run_date"] = date.today().isoformat()
         res["models"] = {"generator": s.llm_model if a.system != "S4" else s.fallback_model, "judge": s.judge_model}
         f.write_text(json.dumps(res, indent=1, default=str))

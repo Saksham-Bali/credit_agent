@@ -49,6 +49,13 @@ DEBT_TAGS = [
     "LongTermDebtAndCapitalLeaseObligations", "LongTermDebtAndCapitalLeaseObligationsCurrent",
 ]
 LEASE_TAGS = ["FinanceLeaseLiability", "FinanceLeaseLiabilityCurrent", "FinanceLeaseLiabilityNoncurrent"]
+# P6 (decisions log D-017): instrument-level tags. Long-term instruments are summed; current/short-term tags are
+# often duplicates of each other, so only the largest is taken.
+P6_LONG = ["ConvertibleDebtNoncurrent", "ConvertibleNotesPayable", "ConvertibleLongTermNotesPayable", "UnsecuredDebt",
+           "UnsecuredLongTermDebt", "SecuredDebt", "SecuredLongTermDebt", "SeniorNotes", "LongTermNotesPayable",
+           "OtherLongTermDebtNoncurrent", "LongTermLineOfCredit", "LongTermDebtNoncurrent"]
+P6_SHORT = ["DebtCurrent", "LongTermDebtCurrent", "ShortTermBorrowings", "ShortTermBankLoansAndNotesPayable",
+            "LineOfCredit", "CommercialPaper", "NotesPayableCurrent", "ConvertibleDebtCurrent"]
 
 CORE_FIELDS = ["revenue", "operating_income", "d_and_a", "interest_expense", "total_debt", "cash",
                "current_assets", "current_liabilities", "total_assets", "cfo"]
@@ -58,6 +65,7 @@ CORE_DURATION_TAGS = DURATION_TAGS["revenue"] + DURATION_TAGS["operating_income"
 ALL_TAGS: set[str] = (
     {t for v in DURATION_TAGS.values() for t in v} | {t for v in INSTANT_TAGS.values() for t in v}
     | set(DA_COMPOSITE) | set(LIAB_COMPOSITE) | set(DEBT_TAGS) | set(LEASE_TAGS) | set(PRETAX_TAGS)
+    | set(P6_LONG) | set(P6_SHORT)
 )
 
 
@@ -158,7 +166,18 @@ def total_debt_at(fs: FactSet, d: date | None) -> NV | None:
     if nc is not None:
         # P5: noncurrent debt plus short-term borrowings when reported (decisions log); partial otherwise
         paths.append(("P5", [nc] + ([stb] if stb else []), None if stb else "debt_partial"))
+    longs = [f for t in P6_LONG if (f := _v(fs, t, d)) is not None]
+    shorts = [f for t in P6_SHORT if (f := _v(fs, t, d)) is not None]
+    if longs or shorts:
+        p6 = longs + ([max(shorts, key=lambda f: f.value)] if shorts else [])
+        paths.append(("P6", p6, "debt_from_instrument_tags"))
     if not paths:
+        fl = _v(fs, "FinanceLeaseLiability", d)
+        lease = [fl] if fl else [x for x in (_v(fs, "FinanceLeaseLiabilityCurrent", d),
+                                             _v(fs, "FinanceLeaseLiabilityNoncurrent", d)) if x]
+        if lease:
+            return NV(sum(f.value for f in lease), [f.id for f in lease], [f.tag for f in lease], "finance_leases_only",
+                      "LEASES")
         return None
     method, facts, note = paths[0]
     value = sum(f.value for f in facts)
@@ -217,13 +236,23 @@ def normalize(facts, as_of: date) -> Normalized:
     fyp2 = {f: nv for f in DURATION_TAGS if (nv := resolve_duration(fs, f, a.fy_prior2)) is not None}
     bs, method = _instants_at(fs, a.bs_date, a.annual_bs_date)
 
-    # Debt-free companies: no debt tag at all -> total_debt = 0 (decisions log D-004)
-    if "total_debt" not in bs and not fs.has_any(DEBT_TAGS + LEASE_TAGS):
-        bs["total_debt"] = NV(0.0, [], [], "no_debt_reported", "none")
-        method = "none"
+    # Debt-free companies (decisions log D-004, D-017): no debt tag at all, or none at the balance-sheet dates
+    if "total_debt" not in bs:
+        tags = DEBT_TAGS + LEASE_TAGS + P6_LONG + P6_SHORT
+        dates = [x for x in (a.bs_date, a.annual_bs_date) if x is not None]
+        if not fs.has_any(tags):
+            bs["total_debt"] = NV(0.0, [], [], "no_debt_reported", "none")
+            method = "none"
+        elif dates and not any(_v(fs, t, x) is not None for t in tags for x in dates):
+            bs["total_debt"] = NV(0.0, [], [], "no_debt_tags_at_balance_sheet_date", "none")
+            method = "none"
     debt0 = "total_debt" in bs and (bs["total_debt"].value or 0) == 0
-    if "interest_expense" not in ttm and (debt0 and not fs.has_any(DURATION_TAGS["interest_expense"])):
+    if "interest_expense" not in ttm and debt0:
         ttm["interest_expense"] = NV(0.0, [], [], "no_debt_reported")
+    elif "interest_expense" not in ttm and "total_debt" in bs and "total_assets" in bs:
+        ta = bs["total_assets"].value or 0
+        if ta > 0 and (bs["total_debt"].value or 0) <= 0.005 * ta:
+            ttm["interest_expense"] = NV(0.0, [], [], "interest_not_reported_negligible_debt")
 
     annual_bs = {}
     for p in (a.fy, a.fy_prior, a.fy_prior2):

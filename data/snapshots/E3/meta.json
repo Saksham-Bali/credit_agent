@@ -1,0 +1,11 @@
+{
+ "case_id": "E3",
+ "as_of": "2024-12-01",
+ "cik": 1094517,
+ "perturbation": null,
+ "built_at": "2026-12-15T18:46:41.892355+00:00",
+ "sources": [
+  "SEC EDGAR submissions/companyfacts",
+  "FRED"
+ ]
+}

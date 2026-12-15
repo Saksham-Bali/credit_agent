@@ -35,12 +35,13 @@ def main() -> None:
          "> Small sample; intervals are wide; results are indicative. Northwind Bank is fictional.", ""]
     systems = {}
     for d in sorted(p for p in RUNS.glob("*") if p.is_dir() and p.name != "edge"):
-        res = [r for r in load(d) if r.get("role")]
-        if not res:
-            continue
-        systems[d.name] = {"metrics": backtest_metrics(res), "cases": res}
+        allres = [r for r in load(d) if r.get("role")]
+        for split in ("test", "dev"):
+            res = [r for r in allres if r.get("split") == split]
+            if res:
+                systems[f"{d.name} ({split})"] = {"metrics": backtest_metrics(res), "cases": res}
     if systems:
-        L += ["## Backtest (test split unless noted)", "",
+        L += ["## Backtest (headline = test split; dev split shown separately, used for tuning)", "",
               "| System | n (dist/healthy) | Recall | Specificity | Balanced accuracy |", "|---|---|---|---|---|"]
         for name, s in systems.items():
             m = s["metrics"]
