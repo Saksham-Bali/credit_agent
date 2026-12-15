@@ -23,13 +23,13 @@ def compute_for(p, cik: int, as_of, amount: float = 50e6):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("ticker")
+    ap.add_argument("ticker", help="ticker, or a CIK number for delisted companies")
     ap.add_argument("as_of", nargs="?")
     ap.add_argument("--amount", type=float, default=50e6)
     a = ap.parse_args()
     as_of = parse_date(a.as_of)
     p = provider()
-    cik, name = resolve_cik(p, a.ticker)
+    cik, name = resolve_cik(p, None, int(a.ticker)) if a.ticker.isdigit() else resolve_cik(p, a.ticker)
     norm, m = compute_for(p, cik, as_of, a.amount)
     an = norm.anchors
     print(f"{name} as of {as_of}: FY {an.fy}, YTD {an.ytd_kind} {an.ytd}, balance sheet {an.bs_date}, "

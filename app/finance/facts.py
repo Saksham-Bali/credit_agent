@@ -8,7 +8,8 @@ from datetime import date
 
 from app.schemas import Fact
 
-BUCKETS = {"Q": (80, 100), "H1": (170, 195), "9M": (260, 285), "FY": (345, 385)}
+# H1/9M windows widened (from 170-195 / 260-285) to fit 12-week-quarter calendars (e.g. Costco: H1 168 days, 9M 252 days).
+BUCKETS = {"Q": (80, 100), "H1": (160, 200), "9M": (245, 290), "FY": (345, 385)}
 YTD_KINDS = ("Q", "H1", "9M")
 
 Period = tuple[date, date]

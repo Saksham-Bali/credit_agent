@@ -19,6 +19,8 @@ def test_classify_periods_including_52_53_week():
     assert classify(d("2024-01-01"), d("2024-06-30")) == "H1"
     assert classify(d("2024-01-01"), d("2024-09-30")) == "9M"
     assert classify(d("2024-01-01"), d("2024-02-15")) == "other"
+    assert classify(d("2023-09-04"), d("2024-02-18")) == "H1"  # Costco 24-week half (168 days)
+    assert classify(d("2023-09-04"), d("2024-05-12")) == "9M"  # Costco 36 weeks (251 days)
 
 
 def test_lookahead_filter_and_restatement():
@@ -85,6 +87,7 @@ def test_balance_sheet_anchor_uses_latest_assets_date_and_annual_fallback():
         ({"LongTermDebtNoncurrent": 90, "DebtCurrent": 15}, "P3", 105),
         ({"LongTermDebtAndCapitalLeaseObligations": 80, "LongTermDebtAndCapitalLeaseObligationsCurrent": 5}, "P4", 85),
         ({"LongTermDebtNoncurrent": 70}, "P5", 70),
+        ({"LongTermDebtNoncurrent": 70, "ShortTermBorrowings": 9}, "P5", 79),
         ({"LongTermDebt": 100, "FinanceLeaseLiability": 7}, "P1", 107),
         ({"LongTermDebtAndCapitalLeaseObligations": 80, "FinanceLeaseLiability": 7}, "P4", 80),
     ],
@@ -146,3 +149,15 @@ def test_altman():
     assert z == pytest.approx(exp)
     assert altman_zone(2.61) == "safe" and altman_zone(1.5) == "grey" and altman_zone(1.0) == "distress"
     assert altman_z2(None, 1, 1, 1, 1, 1, 1) is None
+
+
+def test_operating_income_fallback_from_pretax():
+    facts = [f for f in healthy_company() if f.tag != "OperatingIncomeLoss"]
+    for end, start, v, filed, form in [("2023-12-31", "2023-01-01", 130, "2024-02-20", "10-K"),
+                                       ("2024-09-30", "2024-01-01", 110, "2024-10-30", "10-Q"),
+                                       ("2023-09-30", "2023-01-01", 85, "2024-10-30", "10-Q")]:
+        facts.append(F("IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+                       v, end, start, filed, form))
+    n = normalize(facts, AS_OF)
+    assert n.ttm["operating_income"].value == (130 + 20) + (110 + 15) - (85 + 15)
+    assert "operating_income" not in n.missing_core

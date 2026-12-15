@@ -23,7 +23,7 @@ def leaf(metrics: dict, facts_by_id: dict, mid: str) -> float | None:
         return None
     vals = _fact_vals(m, facts_by_id)
     note = m.get("note") or ""
-    if vals is None or "depreciation_plus_amortization" in note or "liabilities_derived" in note:
+    if vals is None or any(k in note for k in ("depreciation_plus_amortization", "liabilities_derived", "ebit_from")):
         return m.get("value")
     absf = (lambda x: abs(x)) if mid == "capex_ttm" else (lambda x: x)
     if mid == "total_debt":

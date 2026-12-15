@@ -22,6 +22,8 @@ DURATION_TAGS: dict[str, list[str]] = {
     "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
 }
 DA_COMPOSITE = ("Depreciation", "AmortizationOfIntangibleAssets")
+PRETAX_TAGS = ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+               "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"]
 
 INSTANT_TAGS: dict[str, list[str]] = {
     "cash": ["CashAndCashEquivalentsAtCarryingValue",
@@ -51,11 +53,11 @@ LEASE_TAGS = ["FinanceLeaseLiability", "FinanceLeaseLiabilityCurrent", "FinanceL
 CORE_FIELDS = ["revenue", "operating_income", "d_and_a", "interest_expense", "total_debt", "cash",
                "current_assets", "current_liabilities", "total_assets", "cfo"]
 CORE_DURATION_TAGS = DURATION_TAGS["revenue"] + DURATION_TAGS["operating_income"] + DURATION_TAGS["net_income"] \
-    + DURATION_TAGS["cfo"]
+    + DURATION_TAGS["cfo"] + PRETAX_TAGS
 
 ALL_TAGS: set[str] = (
     {t for v in DURATION_TAGS.values() for t in v} | {t for v in INSTANT_TAGS.values() for t in v}
-    | set(DA_COMPOSITE) | set(LIAB_COMPOSITE) | set(DEBT_TAGS) | set(LEASE_TAGS)
+    | set(DA_COMPOSITE) | set(LIAB_COMPOSITE) | set(DEBT_TAGS) | set(LEASE_TAGS) | set(PRETAX_TAGS)
 )
 
 
@@ -96,6 +98,15 @@ def resolve_duration(fs: FactSet, field_name: str, period: Period | None) -> NV 
         if f is not None:
             note = "interest_cash_basis" if tag == "InterestPaidNet" else None
             return NV(_abs_if(field_name, f.value), [f.id], [tag], note)
+    if field_name == "operating_income":
+        # Filers without OperatingIncomeLoss (e.g. JNJ): EBIT = pre-tax income + interest expense (decisions log)
+        for tag in PRETAX_TAGS:
+            pt = fs.get(tag, s, e)
+            if pt is not None:
+                ie = resolve_duration(fs, "interest_expense", period)
+                if ie is not None:
+                    return NV(pt.value + ie.value, [pt.id] + ie.fact_ids, [tag] + ie.tags, "ebit_from_pretax_plus_interest")
+                return NV(pt.value, [pt.id], [tag], "ebit_from_pretax_no_interest")
     if field_name == "d_and_a":
         dep = fs.get(DA_COMPOSITE[0], s, e)
         if dep is not None:
@@ -145,7 +156,8 @@ def total_debt_at(fs: FactSet, d: date | None) -> NV | None:
         clc = _v(fs, "LongTermDebtAndCapitalLeaseObligationsCurrent", d)
         paths.append(("P4", [cl] + ([clc] if clc else []) + ([stb] if stb else []), None))
     if nc is not None:
-        paths.append(("P5", [nc], "debt_partial"))
+        # P5: noncurrent debt plus short-term borrowings when reported (decisions log); partial otherwise
+        paths.append(("P5", [nc] + ([stb] if stb else []), None if stb else "debt_partial"))
     if not paths:
         return None
     method, facts, note = paths[0]

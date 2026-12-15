@@ -16,3 +16,7 @@ Non-obvious choices made while building.
 | D-010 | 2026-12-15 | The policy index uses Chroma + fastembed when available and falls back to BM25 (also used by tests, which must run offline) | Tests cannot download the embedding model |
 | D-011 | 2026-12-15 | The going-concern hit passages are registered as `P#` evidence at fetch time, so `assess` can cite them without a tool call | Mandatory flag evidence should not depend on the model choosing the right search |
 | D-012 | 2026-12-15 | Added run status `approved` for dry-run approvals (evaluation reviewer bot, no booking) | Keeps `booked` meaning a real booking in the mock loan system |
+| D-013 | 2026-12-15 | H1 window widened to 160-200 days and 9M to 245-290 days (originally 170-195 and 260-285) | Costco-style 12-week quarters give a 168-day half and a 252-day nine months; found on live data |
+| D-014 | 2026-12-15 | `operating_income` falls back to pre-tax income + interest expense (EBIT) with note `ebit_from_pretax_plus_interest` | Some filers (JNJ, Rite Aid) do not tag `OperatingIncomeLoss`; without this they would always be referred for missing data |
+| D-015 | 2026-12-15 | Debt path P5 adds `ShortTermBorrowings` when reported; `debt_partial` only when it is absent | JNJ reports noncurrent debt plus loans and notes payable only |
+| D-016 | 2026-12-15 | Groq fallback/judge/probe model is `openai/gpt-oss-120b` | `llama-3.3-70b-versatile` is no longer available on the account; gpt-oss-120b passed structured-output and tool-call checks and is a different family from the Gemini generator |
