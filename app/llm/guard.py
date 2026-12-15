@@ -154,7 +154,13 @@ class LLMGateway:
         rate_limited_all = True
         last: Exception | None = None
         for i, spec in enumerate(self.chain):
-            model = self._model(spec)
+            try:
+                model = self._model(spec)
+            except RunFailure as e:
+                last = e
+                rate_limited_all = False
+                log.warning("llm_model_unavailable", model=spec, reason=e.reason)
+                continue
             provider = spec.split(":")[0]
             backed_off_429 = False
             for attempt in range(self.retries + 1):
@@ -257,14 +263,22 @@ class LLMGateway:
 
 
 def _default_factory(spec: str):
+    """Builds a LangChain chat model. Keys come from settings (.env), one key per provider, never rotated."""
     from langchain.chat_models import init_chat_model
 
+    from app.config import get_settings
+
+    s = get_settings()
     provider, _, model = spec.partition(":")
-    kwargs = {"temperature": 0}
+    kwargs: dict = {"temperature": 0, "max_retries": 0}
     if provider == "google_genai":
-        kwargs["max_retries"] = 0
-    if provider == "groq":
-        kwargs["max_retries"] = 0
+        if not s.google_api_key:
+            raise RunFailure("llm_not_configured", "GOOGLE_API_KEY is not set")
+        kwargs["api_key"] = s.google_api_key
+    elif provider == "groq":
+        if not s.groq_api_key:
+            raise RunFailure("llm_not_configured", "GROQ_API_KEY is not set")
+        kwargs["api_key"] = s.groq_api_key
     return init_chat_model(model, model_provider=provider, timeout=60, **kwargs)
 
 

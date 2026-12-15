@@ -3,15 +3,20 @@
 from __future__ import annotations
 
 import os
+import sys
 import time
 from datetime import date
 
 import httpx
 import streamlit as st
 
-API = os.environ.get("API_BASE_URL", "http://localhost:8000")
-KEY = os.environ.get("API_KEY", "change-me")
-ACCESS = os.environ.get("ACCESS_CODE", "")
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from app.config import get_settings  # noqa: E402
+
+_S = get_settings()
+API = os.environ.get("API_BASE_URL") or _S.api_base_url
+KEY = os.environ.get("API_KEY") or _S.api_key
+ACCESS = os.environ.get("ACCESS_CODE") or _S.access_code
 DISCLAIMER = "Educational analysis of public data; not credit advice; Northwind Bank is fictional."
 REVIEWERS = {"L1": ["officer_a", "officer_b"], "L2": ["senior_x", "senior_y"]}
 

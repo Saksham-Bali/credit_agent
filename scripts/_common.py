@@ -12,7 +12,7 @@ from app.data.provider import LiveProvider, build_live_provider
 def provider() -> LiveProvider:
     try:
         return build_live_provider(get_settings())
-    except RuntimeError as e:
+    except Exception as e:
         sys.exit(f"error: {e}. Put SEC_USER_AGENT=\"Your Name your.email@example.com\" in .env")
 
 

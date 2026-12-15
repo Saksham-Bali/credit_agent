@@ -123,8 +123,11 @@ def create_app(components=None) -> FastAPI:
             checks["los"] = httpx.get(f"{settings.los_base_url}/healthz", timeout=2).status_code == 200
         except Exception:
             checks["los"] = False
-        checks["sec_user_agent"] = bool(settings.sec_user_agent)
-        checks["llm_configured"] = bool(settings.llm_model)
+        from app.data.provider import sec_identity_ok
+
+        checks["sec_user_agent"] = sec_identity_ok(settings.sec_user_agent)
+        checks["llm_configured"] = bool(settings.llm_model and (settings.google_api_key or settings.groq_api_key))
+        checks["fred_key"] = bool(settings.fred_api_key)
         ok = checks["db"] and checks["policy_index"]
         return JSONResponse({"ready": ok, "checks": checks}, status_code=200 if ok else 503)
 

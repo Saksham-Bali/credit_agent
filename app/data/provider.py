@@ -15,7 +15,7 @@ from app.data.fred import FredClient, RateObs
 from app.data.sec_client import TTL_FACTS, TTL_SUBMISSIONS, TTL_TICKERS, SecClient
 from app.data.submissions import FilingRef
 from app.data.tickers import TICKERS_URL, ResolveResult, TickerIndex
-from app.resilience import RateUnavailable, SecUnavailable
+from app.resilience import RateUnavailable, RunFailure, SecUnavailable
 from app.schemas import Fact
 
 
@@ -251,8 +251,13 @@ def build_live_provider(settings=None) -> LiveProvider:
     from app.config import get_settings
 
     s = settings or get_settings()
-    if not s.sec_user_agent:
-        raise RuntimeError("SEC_USER_AGENT is not set; live mode refuses to start without it")
+    if not sec_identity_ok(s.sec_user_agent):
+        raise RunFailure("sec_not_configured", "SEC_USER_AGENT must be set to a real name and contact email")
     sec = SecClient(s.sec_user_agent, s.cache_dir)
     fred = FredClient(s.fred_api_key, s.cache_dir)
     return LiveProvider(sec, fred, identity=s.edgar_identity or s.sec_user_agent)
+
+
+def sec_identity_ok(ua: str) -> bool:
+    ua = (ua or "").strip()
+    return "@" in ua and "example.com" not in ua.lower() and not ua.lower().startswith("your name")

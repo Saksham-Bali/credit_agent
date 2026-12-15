@@ -10,6 +10,7 @@ from langgraph.types import Command
 
 from app.graph.review_rules import ReviewError, validate_review
 from app.observability import REVIEWS, RUN_DURATION, get_logger
+from app.resilience import RunFailure
 from app.schemas import CreditDecision
 from app.store import Store
 
@@ -107,6 +108,9 @@ class Runner:
                 self.store.audit(run_id, "system", "degraded", {"item": d})
         except TimeoutError:
             self.store.update_run(run_id, "failed", "timeout", {}, {})
+        except RunFailure as e:
+            log.error("run_failed", run_id=run_id, reason=e.reason, msg=str(e)[:200])
+            self.store.update_run(run_id, "failed", e.reason, {}, {})
         except Exception as e:  # never leak a stack trace through the API
             log.error("run_crashed", run_id=run_id, error=repr(e)[:300])
             self.store.update_run(run_id, "failed", "internal_error", {}, {})
