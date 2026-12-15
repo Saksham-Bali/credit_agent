@@ -238,6 +238,21 @@ class LLMGateway:
         self.cache.put(key, parsed.model_dump(mode="json"))
         return parsed
 
+    def text(self, messages: list[dict], usage: Usage) -> str:
+        """Plain text completion (used by the leak probe)."""
+        key = self._key("text", self.chain, messages, "")
+        cached = self.cache.get(key)
+        self._budget(usage)
+        if cached is not None:
+            CACHE_HITS.labels("llm").inc()
+            return cached
+        lc = _msgs_to_lc(messages)
+        msg, spec = self._call_chain(lambda model, spec: model.invoke(lc), usage)
+        self._account(usage, spec, msg)
+        out = msg.content if isinstance(msg.content, str) else json.dumps(msg.content)
+        self.cache.put(key, out)
+        return out
+
     def tool_round(self, messages: list[dict], tools: list[dict], usage: Usage) -> dict:
         """One tool-calling round. Returns {"content": str, "tool_calls": [{"name","args","id"}]}."""
         key = self._key("tools", self.chain, messages, json.dumps(tools, sort_keys=True))
@@ -290,5 +305,5 @@ def build_gateways(settings) -> tuple[LLMGateway, LLMGateway, LLMGateway]:
     gen = LLMGateway([settings.llm_model, settings.fallback_model, settings.local_model], settings.llm_rpm, cache)
     judge = LLMGateway([settings.judge_model or settings.fallback_model, settings.llm_model, settings.local_model],
                        settings.judge_rpm, cache)
-    probe = LLMGateway([settings.probe_model or settings.judge_model, settings.local_model], settings.judge_rpm, cache)
+    probe = LLMGateway([settings.probe_model or settings.judge_model, settings.llm_model], settings.judge_rpm, cache)
     return gen, judge, probe

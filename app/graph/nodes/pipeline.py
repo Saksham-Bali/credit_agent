@@ -398,17 +398,44 @@ def compute(state, config, usage):
 
 
 # ---- investigate ------------------------------------------------------------------------------------
-KEY_METRICS = ["policy_max_leverage", "policy_min_coverage", "policy_min_current_ratio", "revenue_ttm", "ebitda_ttm", "ebitda_margin", "revenue_growth", "total_debt", "cash", "leverage_pf",
-               "coverage_ref", "current_ratio", "fcf_ttm", "fcf_to_debt", "altman_z2", "maturities_next_12m",
-               "financials_age_days", "facility_amount", "tenor_years", "amount_to_revenue", "base_rating"]
+KEY_METRICS = ["policy_max_leverage", "policy_min_coverage", "policy_min_current_ratio", "revenue_ttm", "ebitda_ttm",
+               "ebitda_margin", "revenue_growth", "cfo_ttm", "capex_ttm", "fcf_ttm", "total_debt", "cash",
+               "interest_expense_ttm", "leverage_pf", "coverage_ref", "current_ratio", "fcf_to_debt", "altman_z2",
+               "maturities_next_12m", "financials_age_days", "facility_amount", "tenor_years", "amount_to_revenue",
+               "base_rating"]
+MEANING = {
+    "policy_max_leverage": "policy maximum pro forma leverage for this sector group",
+    "policy_min_coverage": "policy minimum pro forma interest coverage for this sector group",
+    "policy_min_current_ratio": "policy minimum current ratio for this sector group",
+    "revenue_ttm": "revenue, trailing twelve months", "ebitda_ttm": "EBITDA, trailing twelve months",
+    "ebitda_margin": "EBITDA margin", "revenue_growth": "latest fiscal-year revenue growth",
+    "cfo_ttm": "cash flow from operating activities, trailing twelve months",
+    "capex_ttm": "capital expenditure, trailing twelve months",
+    "fcf_ttm": "free cash flow (operating cash flow minus capex), trailing twelve months",
+    "total_debt": "total funded debt (borrowings and finance leases; excludes operating leases)",
+    "cash": "cash and cash equivalents", "interest_expense_ttm": "interest expense, trailing twelve months",
+    "leverage_pf": "pro forma total debt / EBITDA including the new facility",
+    "coverage_ref": "EBITDA / pro forma interest at the reference spread", "current_ratio": "current ratio",
+    "fcf_to_debt": "free cash flow / total debt", "altman_z2": "Altman Z'' score",
+    "maturities_next_12m": "funded debt principal due within twelve months (NOT lease payments)",
+    "financials_age_days": "age of the latest balance sheet", "facility_amount": "requested facility amount",
+    "tenor_years": "requested tenor", "amount_to_revenue": "facility amount / revenue",
+    "base_rating": "base risk rating from the scorecard (1 best, 10 worst)",
+}
 
 
 def metric_table(state) -> str:
+    """Placeholder catalogue: id, value (read only) and exact meaning. Unavailable metrics must not be used."""
     m = _metrics(state)
-    g = group_limits(state["borrower"]["sector_group"])
-    lim = {"leverage_pf": f"max {g['max_leverage_pf']}x", "coverage_ref": f"min {g['min_coverage_pf']}x (pf)",
-           "current_ratio": f"min {g['min_current_ratio']}"}
-    rows = [f"{k} = {fmt_value(m.get(k))}" + (f" (policy {lim[k]})" if k in lim else "") for k in KEY_METRICS if k in m]
+    rows = []
+    for k in KEY_METRICS:
+        if k not in m:
+            continue
+        val = fmt_value(m.get(k))
+        if m[k].value is None and (m[k].note or "") not in ("no_interest", "no_debt"):
+            rows.append(f"{{{{m:{k}}}}} = not available - do not use")
+        else:
+            rows.append(f"{{{{m:{k}}}}} = {val} - {MEANING.get(k, k)}")
     return "\n".join(rows)
 
 
@@ -518,8 +545,8 @@ def assess(state, config, usage):
     st.update(w.updates())
     fb = state.get("verify_feedback") or []
     gc = "\n".join(f"- {h['item']}: passage {h['passage_id']}" for h in state.get("gc_hits") or []) or "- none"
-    user = (f"{_context_header(st)}\n\nMetric placeholders you may use: "
-            f"{', '.join('{{m:' + k + '}}' for k in KEY_METRICS)}\n\nKey metrics (read only):\n{metric_table(st)}\n\n"
+    user = (f"{_context_header(st)}\n\nMetric placeholders (use ONLY these, ONLY for the exact meaning given; values "
+            f"are shown so you can reason, never type them):\n{metric_table(st)}\n\n"
             f"Flags:\n{flags_text(st)}\n\nGoing-concern keyword hits:\n{gc}\n\nEvidence:\n{evidence_text(st)}")
     if fb:
         user += "\n\nYour previous assessment failed verification. Fix these problems:\n" + "\n".join(f"- {x}" for x in fb)

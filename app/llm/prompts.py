@@ -34,7 +34,8 @@ ASSESS_SYSTEM = """You are a senior credit analyst. Produce an Assessment of the
 - Going concern: "confirmed_doubt" ONLY if the auditor or management states that substantial doubt EXISTS; a risk factor saying doubt COULD arise is "hypothetical_mention"; if the scan found nothing use "not_applicable"; if you looked and found nothing relevant use "not_found". Cite the P# passage for confirmed_doubt or hypothetical_mention.
 - notch: +1 (downgrade) or -1 (upgrade) only with an allowed reason code and at least one P# or T# citation; otherwise 0 with reason "none".
 - caution: "none", "add_conditions" or "refer". Use it only to be more cautious than the policy result.
-- No literal numbers: use {{m:metric_id}} placeholders.
+- No literal numbers: use {{m:metric_id}} placeholders, and only for exactly what that metric means. If no metric matches a quantity in a passage (e.g. lease payments), describe it qualitatively and cite the passage.
+- Each claim must be directly supported by the cited ids; cite the P# passage for statements from filings.
 """ + SHARED_RULES
 
 DRAFT_SYSTEM = """You write a concise, neutral credit memo narrative for a bank credit committee.

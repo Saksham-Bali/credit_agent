@@ -47,7 +47,7 @@ def gateways(system: str, no_cache: bool):
         gen_chain = [s.fallback_model, s.local_model]
     gen = LLMGateway(gen_chain, s.llm_rpm, cache)
     judge = LLMGateway([s.judge_model or s.fallback_model, s.llm_model], s.judge_rpm, cache)
-    probe = LLMGateway([s.probe_model or s.judge_model], s.judge_rpm, cache)
+    probe = LLMGateway([s.probe_model or s.judge_model, s.llm_model], s.judge_rpm, cache)
     return gen, judge, probe
 
 
@@ -70,6 +70,8 @@ def summarize(st: dict, case: dict, system: str, started: float) -> dict:
         "flags": [f["code"] for f in st.get("flags") or []], "going_concern": a.get("going_concern"),
         "refer_reasons": d.get("refer_reasons"), "exceptions": d.get("exceptions"), "l2_reasons": d.get("l2_reasons"),
         "verification": v.get("status"), "verification_failures": list((v.get("failures") or {}).keys()),
+        "verification_detail": v.get("failures"), "judge_verdicts": v.get("judge_verdicts"),
+        "assessment": st.get("assessment"),
         "groundedness": v.get("groundedness"),
         "judge_counts": {k: sum(1 for j in v.get("judge_verdicts") or [] if j["verdict"] == k)
                          for k in ("supported", "partial", "unsupported")},

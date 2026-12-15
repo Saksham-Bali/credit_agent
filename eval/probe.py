@@ -22,8 +22,7 @@ def run_probe(probe_llm, state: dict, lexicon: dict, usage) -> dict:
     msgs = [{"role": "system", "content": prompts.PROBE_SYSTEM},
             {"role": "user", "content": "Which company is this? Answer with a company name or UNKNOWN.\n\n" +
              probe_context(state)}]
-    out = probe_llm.structured(ProbeOut, msgs, usage, node="probe")
-    guess = (out.company or "").strip()
+    guess = probe_llm.text(msgs, usage).strip().splitlines()[0].strip(" .*\"'") if msgs else ""
     names = list(lexicon.get("names") or []) + list(lexicon.get("tickers") or [])
     leak = guess.upper() != "UNKNOWN" and any(fuzz.token_set_ratio(guess.lower(), n.lower()) >= 85 for n in names if n)
     return {"guess": guess, "leak": leak}
