@@ -12,3 +12,4 @@ var/
 .chroma/
 eval/reports/runs/
 .DS_Store
+*.log
