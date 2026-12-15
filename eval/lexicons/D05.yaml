@@ -1,0 +1,31 @@
+# Drafted by init_lexicon.py; brands/names added from public knowledge - spot-check before freezing.
+names:
+- Liberty Media Holding CORP
+- Liberty Interactive Corp
+- Liberty Media Holding
+- Old QVC Group, Inc.
+- Qurate Retail, Inc.
+- Liberty Interactive
+- LIBERTY MEDIA CORP
+- QVC Group, Inc.
+- Liberty Media
+- Old Qvc Group
+- Qurate Retail
+- QVC Group
+- Qvc Group
+tickers:
+- QVCGA
+subsidiaries: []
+brands:
+- QVC
+- HSN
+- Zulily
+- Ballard Designs
+- Garnet Hill
+- Frontgate
+- Grandin Road
+- Cornerstone
+- QxH
+people:
+- David Rawlinson II
+places: []

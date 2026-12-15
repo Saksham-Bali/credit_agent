@@ -66,7 +66,13 @@ def render_memo(state: dict) -> str:
     for c in d.get("checks", []):
         actual = fmt_value(metrics.get(c["metric_id"])) if c.get("metric_id") in metrics else (
             "" if c.get("actual") is None else f"{c['actual']}")
-        lim = "" if c.get("limit") is None else f"{c['limit']:g}"
+        mref = metrics.get(c.get("metric_id"))
+        if c.get("limit") is None:
+            lim = ""
+        elif mref is not None:
+            lim = fmt_value(MetricValue(id="lim", value=c["limit"], unit=mref.unit, formula=""))
+        else:
+            lim = f"{c['limit']:g}"
         L.append(f"| {c['code']} | {c.get('metric_id') or ''} | {actual} | {lim} | {'pass' if c['passed'] else 'FAIL'} |")
     L.append("")
     narrative("Financial analysis", "financial_analysis")

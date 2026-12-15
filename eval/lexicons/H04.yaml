@@ -1,0 +1,18 @@
+# Drafted by init_lexicon.py; brands/names added from public knowledge - spot-check before freezing.
+names:
+- Diodes Incorporated
+- DIODES INC /DEL/
+- Diodes Del
+- Diodes Inc
+tickers:
+- DIOD
+subsidiaries: []
+brands:
+- Zetex
+- Lite-On Semiconductor
+- Pericom
+- BCD Semiconductor
+people:
+- Brett R. Whitmire
+- BRETT R. WHITMIRE
+places: []

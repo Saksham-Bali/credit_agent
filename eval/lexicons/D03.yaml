@@ -1,0 +1,20 @@
+# Drafted by init_lexicon.py; brands/names added from public knowledge - spot-check before freezing.
+names:
+- CONSOLIDATED STORES CORP /DE/
+- FORMER BL STORES INC
+- Consolidated Stores
+- Former Bl Stores
+- BIG LOTS INC
+- Big Lots
+tickers:
+- BIG
+subsidiaries: []
+brands:
+- Broyhill
+- Real Living
+- Big Lots!
+- Liquidation Report
+people:
+- Bruce K. Thorn
+- Jonathan E. Ramsden
+places: []

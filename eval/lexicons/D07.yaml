@@ -1,0 +1,20 @@
+# Drafted by init_lexicon.py; brands/names added from public knowledge - spot-check before freezing.
+names:
+- CHILDRENS PLACE RETAIL STORES INC
+- Childrens Place Retail Stores
+- The Children's Place, Inc.
+- Childrens Place, Inc.
+- Children's Place
+- Childrens Place
+tickers:
+- PLCE
+- PLCEQ
+subsidiaries: []
+brands:
+- Gymboree
+- Sugar & Jade
+- PJ Place
+- The Children's Place
+people:
+- John Szczepanski
+places: []

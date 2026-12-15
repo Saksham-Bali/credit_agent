@@ -12,4 +12,139 @@
 #    event_date: "2023-04-24"
 #    label_source: "https://www.sec.gov/Archives/edgar/data/886158/.../...-index.htm"
 #    pair: H01
-cases: []
+# Core tier (16 Dec 2026): 2 dev pairs + 5 test pairs; candidates from scripts.find_candidates,
+# peers from scripts.suggest_peers (one per case, closest business/revenue).
+cases:
+- case_id: D01
+  cik: 886158
+  ticker: BBBY
+  name: BED BATH & BEYOND INC
+  role: distressed
+  split: dev
+  as_of: '2022-04-24'
+  event_date: '2023-04-24'
+  label_source: https://www.sec.gov/Archives/edgar/data/886158/000119312523111754/0001193125-23-111754-index.htm
+  pair: H01
+- case_id: H01
+  cik: 719955
+  ticker: WSM
+  name: WILLIAMS SONOMA INC
+  role: healthy
+  split: dev
+  as_of: '2022-04-24'
+  label_source: no 8-K Item 1.03 in window (scripts.suggest_peers)
+  pair: D01
+- case_id: D02
+  cik: 84129
+  ticker: RAD
+  name: RITE AID CORP
+  role: distressed
+  split: dev
+  as_of: '2022-10-16'
+  event_date: '2023-10-16'
+  label_source: https://www.sec.gov/Archives/edgar/data/84129/000110465923109413/0001104659-23-109413-index.htm
+  pair: H02
+- case_id: H02
+  cik: 1089063
+  ticker: DKS
+  name: DICK'S SPORTING GOODS, INC.
+  role: healthy
+  split: dev
+  as_of: '2022-10-16'
+  label_source: no 8-K Item 1.03 in window (scripts.suggest_peers)
+  pair: D02
+- case_id: D03
+  cik: 768835
+  ticker: BIG
+  name: BIG LOTS INC
+  role: distressed
+  split: test
+  as_of: '2023-09-11'
+  event_date: '2024-09-10'
+  label_source: https://www.sec.gov/Archives/edgar/data/768835/000076883524000062/0000768835-24-000062-index.htm
+  pair: H03
+- case_id: H03
+  cik: 1639300
+  ticker: OLLI
+  name: Ollie's Bargain Outlet Holdings, Inc.
+  role: healthy
+  split: test
+  as_of: '2023-09-11'
+  label_source: no 8-K Item 1.03 in window (scripts.suggest_peers)
+  pair: D03
+- case_id: D04
+  cik: 895419
+  ticker: WOLF
+  name: WOLFSPEED, INC.
+  role: distressed
+  split: test
+  as_of: '2024-07-01'
+  event_date: '2025-07-01'
+  label_source: https://www.sec.gov/Archives/edgar/data/895419/000119312525153145/0001193125-25-153145-index.htm
+  pair: H04
+- case_id: H04
+  cik: 29002
+  ticker: DIOD
+  name: DIODES INC /DEL/
+  role: healthy
+  split: test
+  as_of: '2024-07-01'
+  label_source: no 8-K Item 1.03 in window (scripts.suggest_peers)
+  pair: D04
+- case_id: D05
+  cik: 1355096
+  ticker: QVCGA
+  name: QVC Group, Inc.
+  role: distressed
+  split: test
+  as_of: '2025-04-17'
+  event_date: '2026-04-17'
+  label_source: https://www.sec.gov/Archives/edgar/data/1355096/000110465926044521/0001104659-26-044521-index.htm
+  pair: H05
+- case_id: H05
+  cik: 1766502
+  ticker: CHWY
+  name: Chewy, Inc.
+  role: healthy
+  split: test
+  as_of: '2025-04-17'
+  label_source: no 8-K Item 1.03 in window (scripts.suggest_peers)
+  pair: D05
+- case_id: D06
+  cik: 827187
+  ticker: SNBR
+  name: Sleep Number Corp
+  role: distressed
+  split: test
+  as_of: '2025-06-12'
+  event_date: '2026-06-12'
+  label_source: https://www.sec.gov/Archives/edgar/data/827187/000095010326008891/0000950103-26-008891-index.htm
+  pair: H06
+- case_id: H06
+  cik: 57131
+  ticker: LZB
+  name: LA-Z-BOY INC
+  role: healthy
+  split: test
+  as_of: '2025-06-12'
+  label_source: no 8-K Item 1.03 in window (scripts.suggest_peers)
+  pair: D06
+- case_id: D07
+  cik: 1041859
+  ticker: PLCE
+  name: Childrens Place, Inc.
+  role: distressed
+  split: test
+  as_of: '2025-11-09'
+  event_date: '2026-11-09'
+  label_source: https://www.sec.gov/Archives/edgar/data/1041859/000110465926124175/0001104659-26-124175-index.htm
+  pair: H07
+- case_id: H07
+  cik: 885245
+  ticker: BKE
+  name: BUCKLE INC
+  role: healthy
+  split: test
+  as_of: '2025-11-09'
+  label_source: no 8-K Item 1.03 in window (scripts.suggest_peers)
+  pair: D07

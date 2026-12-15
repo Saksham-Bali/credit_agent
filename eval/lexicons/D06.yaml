@@ -1,0 +1,23 @@
+# Drafted by init_lexicon.py; brands/names added from public knowledge - spot-check before freezing.
+names:
+- Select Comfort Corporation
+- Sleep Number Corporation
+- SELECT COMFORT CORP
+- Sleep Number Corp
+- Select Comfort
+- Sleep Number
+tickers:
+- SNBR
+- SNBRQ
+subsidiaries: []
+brands:
+- Sleep Number
+- SleepIQ
+- Climate360
+- ClimateCool
+- DualTemp
+- Select Comfort
+people:
+- Shelly R. Ibach
+- Francis K. Lee
+places: []
