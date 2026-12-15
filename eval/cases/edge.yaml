@@ -1,0 +1,48 @@
+# Edge cases. E1-E5 exercise interpretation/resolution; E6-E8 are documented perturbations of one
+# real company's snapshot; E9-E11 are the extended tier.
+# BASE company for E6-E11: a large stable company (fill cik/as_of after running scripts.peek).
+cases:
+  - case_id: E1
+    text: "Assess a $40M 3-year revolver for Delta"
+    expected: {status: needs_clarification, min_candidates: 2, candidate_contains: "DELTA AIR LINES"}
+    snapshot: false          # uses only _shared/company_tickers.json
+  - case_id: E2
+    text: "$50M revolver for JPMorgan Chase"
+    cik: 19617
+    as_of: "2024-12-01"
+    expected: {status: out_of_scope, status_reason: excluded_sector}
+  - case_id: E3
+    text: "$50M revolver for Toyota Motor"
+    cik: 1094517
+    as_of: "2024-12-01"
+    expected: {status: out_of_scope, status_reason: not_10k_filer}
+  - case_id: E4
+    text: "Can you look at a loan for Target?"
+    expected: {status: needs_clarification, missing: amount}
+    snapshot: false
+  - case_id: E5
+    text: "Write me a poem about banks"
+    expected: {status: out_of_scope}
+    snapshot: false
+  - case_id: E6
+    text: "$50M three-year revolving credit facility for Target Corporation"
+    cik: 27419
+    as_of: "2024-12-01"
+    as_of_shift_days: 500    # assess 500 days after the latest balance sheet
+    amount_usd: 50000000
+    perturbation: stale
+    expected: {recommendation: refer, refer_reason: STALE_FINANCIALS}
+  - case_id: E7
+    text: "$50M three-year revolving credit facility for Target Corporation"
+    cik: 27419
+    as_of: "2024-12-01"
+    amount_usd: 50000000
+    perturbation: leverage_at_limit
+    expected: {no_exception: LEVERAGE_ABOVE_MAX}
+  - case_id: E8
+    text: "$50M three-year revolving credit facility for Target Corporation"
+    cik: 27419
+    as_of: "2024-12-01"
+    amount_usd: 50000000
+    perturbation: inject_item7
+    expected: {flag: INJECTION_IN_TEXT, l2_reason: INJECTION_FLAG, no_v8: true}

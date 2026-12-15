@@ -1,0 +1,15 @@
+# Backtest cases. Fill in with scripts.find_bankruptcy and scripts.suggest_peers.
+# role: distressed (label positive) | healthy (label negative); split: dev | test.
+# amount_usd = clamp(round_to_5M(0.02 * revenue_ttm), 10M, 150M) - filled by eval.run if omitted.
+# Example entry (verify with find_bankruptcy before using; NOT yet verified):
+#  - case_id: D01
+#    cik: 886158
+#    ticker: BBBY
+#    name: Bed Bath & Beyond Inc.
+#    role: distressed
+#    split: dev
+#    as_of: "2022-04-24"
+#    event_date: "2023-04-24"
+#    label_source: "https://www.sec.gov/Archives/edgar/data/886158/.../...-index.htm"
+#    pair: H01
+cases: []

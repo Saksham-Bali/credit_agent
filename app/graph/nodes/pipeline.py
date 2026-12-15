@@ -220,7 +220,14 @@ def resolve_entity(state, config, usage):
     deps = deps_of(config)
     req = state["request"]
     as_of = as_date(state["as_of"])
-    r = deps.provider.resolve(req.get("borrower_query"), req.get("ticker"))
+    hint = state.get("cik_hint")
+    if hint:  # backtest: the harness supplies the CIK, so the (blind) alias never needs resolving
+        from app.data.tickers import ResolveResult
+
+        ent0 = deps.provider.submissions(int(hint))["entity"]
+        r = ResolveResult("resolved", int(hint), ent0["name"], (ent0.get("tickers") or [None])[0])
+    else:
+        r = deps.provider.resolve(req.get("borrower_query"), req.get("ticker"))
     if r.status != "resolved":
         cands = [{"name": c.name, "ticker": c.ticker, "cik": c.cik} for c in r.candidates[:5]]
         q = "Which company did you mean?" if cands else "I could not find that company among SEC registrants."

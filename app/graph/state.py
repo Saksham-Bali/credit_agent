@@ -13,6 +13,7 @@ class State(TypedDict, total=False):
     request_text: str
     requester_id: str
     as_of_override: str | None
+    cik_hint: int | None
     mode: str                       # live | backtest
     blind: bool
     as_of: str                      # ISO date
