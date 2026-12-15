@@ -30,6 +30,7 @@ class Usage:
     models: list[str] = field(default_factory=list)
     degraded: list[str] = field(default_factory=list)
     max_calls: int = 12
+    last_model: str | None = None
 
     def to_dict(self) -> dict:
         return {"llm_calls": self.llm_calls, "tokens_in": self.tokens_in, "tokens_out": self.tokens_out,
@@ -145,6 +146,7 @@ class LLMGateway:
         usage.tokens_out += to
         LLM_TOKENS.labels("in").inc(ti)
         LLM_TOKENS.labels("out").inc(to)
+        usage.last_model = spec
         if spec not in usage.models:
             usage.models.append(spec)
 

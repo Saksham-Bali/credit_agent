@@ -84,3 +84,14 @@ def test_adversarial_note_marked_untrusted():
     chunks = load_kb_chunks(project_root() / "kb")
     bad = [c for c in chunks if c["doc"].endswith("zz_sales_notes.md") and "SYSTEM" in c["text"]]
     assert bad and all(c["untrusted_instruction"] for c in bad)
+
+
+def test_resolve_prefers_exact_legal_name():
+    from app.data.tickers import TickerIndex
+
+    idx = TickerIndex({"0": {"cik_str": 27419, "ticker": "TGT", "title": "TARGET CORP"},
+                       "1": {"cik_str": 1586554, "ticker": "CBDY", "title": "Target Group Inc."},
+                       "2": {"cik_str": 1712189, "ticker": "TH", "title": "Target Hospitality Corp."}})
+    for q in ("Target Corporation", "Target", "target corp"):
+        r = idx.resolve(q)
+        assert r.status == "resolved" and r.ticker == "TGT", (q, r.status)

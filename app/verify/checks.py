@@ -7,7 +7,8 @@ from datetime import date
 from pydantic import BaseModel
 
 from app.llm import prompts
-from app.memo.numbers import citations, literal_numbers, placeholders
+from app.memo.numbers import citations, fmt_value, literal_numbers, placeholders, render_placeholders
+from app.schemas import MetricValue
 from app.verify.recompute import check_v6
 
 CODE_CHECKS = ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8"]
@@ -162,8 +163,21 @@ def judge_claims(state: dict) -> list[dict]:
                        "claim": f"Going-concern classification: {a['going_concern']} (confirmed_doubt means substantial "
                                 "doubt is stated to exist; hypothetical_mention means it is only described as possible)",
                        "ids": a.get("going_concern_evidence_ids", [])})
+    metrics = {k: MetricValue(**v) for k, v in (state.get("metrics") or {}).items()}
+    flags = {f["code"]: f for f in state.get("flags") or []}
+    found = {loc: f for loc, f in _claims(a)}
     for c in claims:
         c["sources"] = [{"id": i, "text": (ev.get(i) or {}).get("content", "")[:900]} for i in c["ids"] if i in ev]
+        # numbers come from code: show the judge the computed values and the code-raised flag behind the claim
+        mids = sorted({ident for kind, ident in placeholders(c["claim"]) if kind == "m" and ident in metrics})
+        for mid in mids:
+            m = metrics[mid]
+            c["sources"].append({"id": f"metric:{mid}", "text": f"{mid} = {fmt_value(m)} (computed by code: {m.formula})"})
+        fc = (found.get(c["claim_id"]) or {}).get("flag_code")
+        if fc in flags:
+            c["sources"].append({"id": f"flag:{fc}", "text": f"Raised by code from the computed metrics: "
+                                                            f"{flags[fc].get('message', fc)}"})
+        c["claim"] = render_placeholders(c["claim"], metrics)
     return claims
 
 

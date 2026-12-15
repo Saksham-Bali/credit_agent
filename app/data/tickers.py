@@ -11,7 +11,7 @@ TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
 
 _SUFFIXES = {
     "inc", "incorporated", "corp", "corporation", "co", "company", "companies", "ltd", "limited",
-    "plc", "llc", "lp", "the", "holdings", "holding", "group", "sa", "nv", "ag", "de", "new",
+    "plc", "llc", "lp", "the", "sa", "nv", "ag", "de", "new",
 }
 
 

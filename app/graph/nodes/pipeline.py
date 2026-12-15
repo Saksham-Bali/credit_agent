@@ -78,7 +78,7 @@ def traced(name: str):
             upd["degraded"] = deg
             ev = TraceEvent(node=name, started_at=started, duration_ms=int((time.perf_counter() - t0) * 1000),
                             llm_calls=usage.llm_calls - c0, tokens_in=usage.tokens_in - ti0,
-                            tokens_out=usage.tokens_out - to0, model=(usage.models[-1] if usage.llm_calls > c0 and usage.models else None),
+                            tokens_out=usage.tokens_out - to0, model=(usage.last_model if usage.llm_calls > c0 else None),
                             error=err)
             upd["trace"] = [ev.model_dump(mode="json")]
             return upd
@@ -372,6 +372,11 @@ def compute(state, config, usage):
     sc = scorecard(metrics, p)
     metrics["base_rating_points"] = MetricValue(id="base_rating_points", value=sc.total, unit="score",
                                                 formula="sum of scorecard factor points", inputs=list(sc.points))
+    g = group_limits(state["borrower"]["sector_group"], p)
+    for mid, key in (("policy_max_leverage", "max_leverage_pf"), ("policy_min_coverage", "min_coverage_pf"),
+                     ("policy_min_current_ratio", "min_current_ratio")):
+        metrics[mid] = MetricValue(id=mid, value=g[key], unit="x", inputs=[],
+                                   formula=f"policy limit for sector group {state['borrower']['sector_group']}")
     metrics["base_rating"] = MetricValue(id="base_rating", value=sc.base_rating, unit="rating",
                                          formula="rating map of scorecard points", inputs=["base_rating_points"])
     missing = list(norm.missing_core)
@@ -393,7 +398,7 @@ def compute(state, config, usage):
 
 
 # ---- investigate ------------------------------------------------------------------------------------
-KEY_METRICS = ["revenue_ttm", "ebitda_ttm", "ebitda_margin", "revenue_growth", "total_debt", "cash", "leverage_pf",
+KEY_METRICS = ["policy_max_leverage", "policy_min_coverage", "policy_min_current_ratio", "revenue_ttm", "ebitda_ttm", "ebitda_margin", "revenue_growth", "total_debt", "cash", "leverage_pf",
                "coverage_ref", "current_ratio", "fcf_ttm", "fcf_to_debt", "altman_z2", "maturities_next_12m",
                "financials_age_days", "facility_amount", "tenor_years", "amount_to_revenue", "base_rating"]
 
@@ -582,6 +587,8 @@ METRIC_MEANINGS = {
     "maturities_next_12m": "debt due within 12 months", "final_rating": "final rating", "base_rating": "base rating",
     "all_in_rate": "all-in rate", "spread": "spread", "covenant_max_leverage": "maximum leverage covenant",
     "covenant_min_coverage": "minimum coverage covenant", "covenant_min_liquidity": "minimum liquidity covenant",
+    "policy_max_leverage": "policy maximum pro forma leverage", "policy_min_coverage": "policy minimum coverage",
+    "policy_min_current_ratio": "policy minimum current ratio",
 }
 
 
