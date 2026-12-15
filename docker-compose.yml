@@ -1,0 +1,34 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    environment:
+      LOS_BASE_URL: http://los:8001
+      VAR_DIR: /data/var
+      CACHE_DIR: /data/cache
+    command: ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    ports: ["8000:8000"]
+    volumes: ["appdata:/data"]
+    depends_on: [los]
+  los:
+    build: .
+    environment:
+      LOS_DB: /data/los.db
+    command: ["python", "-m", "uvicorn", "los.main:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports: ["8001:8001"]
+    volumes: ["losdata:/data"]
+  ui:
+    build: .
+    env_file: .env
+    environment:
+      API_BASE_URL: http://api:8000
+    command: ["python", "-m", "streamlit", "run", "ui/app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    ports: ["8501:8501"]
+    depends_on: [api]
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    profiles: ["obs"]
+    ports: ["6006:6006"]
+volumes:
+  appdata:
+  losdata:

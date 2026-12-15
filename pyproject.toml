@@ -1,0 +1,52 @@
+[project]
+name = "credit-agent"
+version = "0.1.0"
+description = "Governed agentic credit underwriting on public SEC data (educational; Northwind Bank is fictional)"
+requires-python = ">=3.11"
+readme = "README.md"
+# Exact pins live in requirements.lock (generated from the conda env with `pip freeze`).
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "httpx",
+  "pydantic>=2",
+  "pydantic-settings",
+  "pyyaml",
+  "jinja2",
+  "rapidfuzz",
+  "structlog",
+  "prometheus-client",
+  "langgraph",
+  "langgraph-checkpoint-sqlite",
+  "langchain",
+  "langchain-core",
+  "langchain-google-genai",
+  "langchain-groq",
+  "rank-bm25",
+  "chromadb",
+  "fastembed",
+  "edgartools",
+  "beautifulsoup4",
+  "lxml",
+  "streamlit",
+  "requests",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "respx", "ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: needs network and real API keys (skipped by default)"]
+addopts = "-m 'not live' -q"
+asyncio_mode = "auto"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = [".cache", "var", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "B008", "UP007", "B904"]

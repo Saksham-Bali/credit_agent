@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.cache/
+var/
+*.db
+*.db-wal
+*.db-shm
+.chroma/
+eval/reports/runs/
+.DS_Store
