@@ -73,7 +73,7 @@ class SecClient:
         if not p.exists():
             return None, False
         age = time.time() - p.stat().st_mtime
-        fresh = ttl is None or age < ttl
+        fresh = ttl is None or (ttl > 0 and age < ttl)
         raw = p.read_text(encoding="utf-8")
         return (json.loads(raw) if suffix == ".json" else raw), fresh
 
