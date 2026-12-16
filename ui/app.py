@@ -82,10 +82,10 @@ elif page == "Request detail":
         _, r = api("GET", f"/v1/credit-requests/{rid}")
         s = r.get("summary") or {}
         c1, c2, c3, c4 = st.columns(4)
-        c1.metric("Status", r["status"])
-        c2.metric("Recommendation", s.get("recommendation") or "-")
-        c3.metric("Final rating", s.get("final_rating") or "-")
-        c4.metric("Verification", s.get("verification") or "-")
+        for col, label, val in ((c1, "Status", r["status"]), (c2, "Recommendation", s.get("recommendation")),
+                                (c3, "Final rating", s.get("final_rating")), (c4, "Verification", s.get("verification"))):
+            col.caption(label)
+            col.markdown(f"**{str(val if val is not None else '-').replace('_', ' ')}**")
         if r.get("status_reason"):
             st.caption(f"Reason: {r['status_reason']}")
         if s.get("clarification"):

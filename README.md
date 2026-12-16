@@ -42,21 +42,30 @@ Graph: intake → interpret → resolve_entity → fetch_data → compute → in
 draft_memo → verify (≤1 revision) → route → review_l1 ⇄ review_l2 → book → finalize. An L1 edit re-runs compute and
 decide in code only and redrafts the memo only if the recommendation changes.
 
-## Quick start (Windows, Miniconda)
+## Quick start (one command)
+
+Prerequisites: Docker Desktop running, and a `.env` with your keys (copy `.env.example`; see the comments in it).
+
+```powershell
+.\start.ps1
+```
+
+This builds one image, starts the mock loan system (:8001), the API (:8000, one worker) and the reviewer website, waits
+until they are healthy and opens **http://localhost:8501**. Stop with `.\start.ps1 -Stop`. Equivalent:
+`docker compose up -d --build`.
+
+Without Docker (Miniconda env `credit-agent`):
 
 ```powershell
 conda create -n credit-agent python=3.11 -y; conda activate credit-agent; pip install -r requirements.lock
 ```
 
 ```powershell
-copy .env.example .env   # then fill SEC_USER_AGENT, FRED_API_KEY, GOOGLE_API_KEY, GROQ_API_KEY, API_KEY
+.\start.ps1 -Local
 ```
 
-```powershell
-.\tasks.ps1 run-local    # LOS :8001, API :8000 (one worker), UI :8501
-```
-
-Or with Docker: `docker compose up --build`.
+Useful URLs: API docs http://localhost:8000/docs, readiness http://localhost:8000/readyz, metrics
+http://localhost:8000/metrics.
 
 ## Testing: three layers
 

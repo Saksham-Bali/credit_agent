@@ -87,7 +87,7 @@ def create_app(components=None) -> FastAPI:
         if int(request.headers.get("content-length") or 0) > 8192:
             return JSONResponse({"detail": "request body too large"}, status_code=413, headers={"request_id": rid})
         key = request.headers.get("x-api-key")
-        if key and request.url.path.startswith("/v1"):
+        if key and request.method == "POST" and request.url.path.startswith("/v1"):  # polling GETs not limited
             q = hits[key]
             now = time.monotonic()
             while q and now - q[0] > 60:

@@ -1,28 +1,38 @@
+# One image, three services. Start everything with:  docker compose up -d --build   (or .\start.ps1)
 services:
   api:
     build: .
+    image: credit-agent:latest
     env_file: .env
     environment:
       LOS_BASE_URL: http://los:8001
       VAR_DIR: /data/var
       CACHE_DIR: /data/cache
+    # Single Uvicorn worker: per-run locks and background tasks live in memory.
     command: ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
     ports: ["8000:8000"]
     volumes: ["appdata:/data"]
     depends_on: [los]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
+      interval: 10s
+      retries: 12
   los:
-    build: .
+    image: credit-agent:latest
+    pull_policy: never
     environment:
       LOS_DB: /data/los.db
     command: ["python", "-m", "uvicorn", "los.main:app", "--host", "0.0.0.0", "--port", "8001"]
     ports: ["8001:8001"]
     volumes: ["losdata:/data"]
   ui:
-    build: .
+    image: credit-agent:latest
+    pull_policy: never
     env_file: .env
     environment:
       API_BASE_URL: http://api:8000
-    command: ["python", "-m", "streamlit", "run", "ui/app.py", "--server.port", "8501", "--server.address", "0.0.0.0"]
+    command: ["python", "-m", "streamlit", "run", "ui/app.py", "--server.port", "8501", "--server.address", "0.0.0.0",
+              "--server.headless", "true"]
     ports: ["8501:8501"]
     depends_on: [api]
   phoenix:
