@@ -186,7 +186,7 @@ class LLMGateway:
                         break  # second 429 on this model: next provider
                     rate_limited_all = False
                     LLM_CALLS.labels(provider, spec, "error").inc()
-                    log.warning("llm_error", model=spec, error=type(e).__name__, attempt=attempt)
+                    log.warning("llm_error", model=spec, error=type(e).__name__, msg=str(e)[:200], attempt=attempt)
                     if attempt < self.retries:
                         self.sleep(min(self.max_backoff, backoff_delay(attempt)))
         if last is not None and rate_limited_all:

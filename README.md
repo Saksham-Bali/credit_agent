@@ -77,7 +77,35 @@ http://localhost:8000/metrics.
 
 ## Evaluation
 
-Results: see `eval/reports/latest.md` (filled from a frozen run; not yet run).
+Point-in-time backtest on real bankruptcies: each distressed company (later filed an 8-K Item 1.03) is assessed 365
+days before the event using only data filed by then, against a healthy same-industry peer of similar size. Blind
+mode hides the name, ticker and CIK from the model; a probe model then tries to identify the company. Test cases were
+run once, after the freeze tag `eval-freeze-1`.
+
+| System (test split, 5 distressed / 5 healthy) | Recall | Specificity |
+|---|---|---|
+| S0: Altman Z'' alone | 0.80 [0.38, 0.96] | 0.60 [0.23, 0.88] |
+| S1: policy engine alone (no LLM) | 1.00 [0.57, 1.00] | 1.00 [0.57, 1.00] |
+| **S2: full agent, blind** | **1.00 [0.57, 1.00]** | **1.00 [0.57, 1.00]** |
+
+95% Wilson intervals. Test bankruptcies: Big Lots (2024), Wolfspeed (2025), QVC Group, Sleep Number and Children's
+Place (2026); peers Ollie's, Diodes, Chewy, La-Z-Boy, Buckle.
+
+| Integrity and quality (S2, test) | Result |
+|---|---|
+| Literal numbers written by the model, look-ahead violations, recomputation (V6) and policy (V7) mismatches | 0 |
+| Mandatory flags without evidence | 0 |
+| Mean groundedness (judge) / claims fully supported | 0.95 / 0.87 |
+| First-try verification pass rate (rest fixed by one revision) | 0.50 |
+| Edge cases (clarification, out of scope, stale data, boundary, injection) | 8 / 8 |
+| LLM calls per run / latency p50 | 6.6 / 56 s |
+| Leak probe named the company | 5 of 10 |
+
+Read with care: the sample is small, the policy engine alone also scores perfectly here, and the probe identified
+half of the blind companies. The agent's measurable contribution on this set is the cited investigation and the
+verified memo, not better accuracy than the rules. Full report: `eval/reports/latest.md`; failures and fixes:
+`docs/failure_analysis.md`; live smoke test: `eval/reports/smoke_latest.md`. Gold financials check: pending (see
+`eval/gold/CHECKLIST.md`).
 
 ## Research scripts
 
@@ -97,4 +125,5 @@ Results: see `eval/reports/latest.md` (filled from a frozen run; not yet run).
 - Free-tier models; small backtest; intervals are wide.
 - SQLite and in-process locks: one API worker only. Production would use Postgres, a job queue, SSO and a model gateway.
 
-See `docs/decisions_log.md` for design decisions.
+Docs: `docs/architecture.md`, `docs/design_decisions.md`, `docs/domain_primer.md`, `docs/failure_analysis.md`,
+`docs/demo_script.md`, `docs/decisions_log.md`.

@@ -131,7 +131,7 @@ class FakeLLM:
         if "poem" in text.lower():
             return InterpretOut(is_credit_request=False)
         m = re.search(r"([A-Z][A-Za-z&\.\- ]+?) has asked", text) or \
-            re.search(r"for ([A-Z][A-Za-z&\.\- ]+?)(?:[\.,<?]|$| has| to)", text)
+            re.search(r"for ([A-Z][A-Za-z&\.\- ]+?)(?:[\.,<?(]|$| has| to)", text)
         borrower = m.group(1).strip() if m else None
         amts = amounts_in_text(text)
         tenor = 2 if "two-year" in text else (3 if "three-year" in text or "3-year" in text else None)

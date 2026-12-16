@@ -221,6 +221,9 @@ def resolve_entity(state, config, usage):
     req = state["request"]
     as_of = as_date(state["as_of"])
     hint = state.get("cik_hint")
+    if not hint:  # an explicit "CIK 84129" in the request resolves delisted companies (not in the ticker file)
+        m = re.search(r"\bCIK\s*:?\s*(\d{1,10})\b", state.get("request_text") or "", re.I)
+        hint = int(m.group(1)) if m else None
     if hint:  # backtest: the harness supplies the CIK, so the (blind) alias never needs resolving
         from app.data.tickers import ResolveResult
 

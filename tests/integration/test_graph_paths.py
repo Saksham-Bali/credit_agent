@@ -203,3 +203,11 @@ def test_injection_in_filing_quarantined(tmp_path):
     assert "INJECTION_IN_TEXT" in codes and s["quarantined"]
     assert "INJECTION_FLAG" in s["decision"]["l2_reasons"]
     assert "V8" not in s["verification"]["failures"]
+
+
+def test_explicit_cik_resolves_delisted_company(tmp_path):
+    prov = FakeProvider(name="RITE AID CORP", ticker="RAD", cik=84129, extra_companies=[])
+    prov._tickers = type(prov._tickers)({})  # delisted: not in the ticker file
+    g, deps, llm, _ = make(provider=prov, tmp_path=tmp_path)
+    _, _, s = start(g, deps, "Assess a $30 million three-year revolver for Rite Aid (CIK 84129).")
+    assert s["borrower"]["cik"] == 84129 and s["status"] == "awaiting_l1", s.get("status_reason")
