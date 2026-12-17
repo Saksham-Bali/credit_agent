@@ -42,6 +42,14 @@ Graph: intake → interpret → resolve_entity → fetch_data → compute → in
 draft_memo → verify (≤1 revision) → route → review_l1 ⇄ review_l2 → book → finalize. An L1 edit re-runs compute and
 decide in code only and redrafts the memo only if the recommendation changes.
 
+## Screens
+
+| Request detail with verified memo | Investigation trace | Audit log |
+|---|---|---|
+| ![request detail](docs/img/02_request_detail.jpg) | ![trace](docs/img/04_investigation_trace.jpg) | ![audit](docs/img/05_audit_log.jpg) |
+
+Slides: `docs/slides/credit_agent.pptx`.
+
 ## Quick start (one command)
 
 Prerequisites: Docker Desktop running, and a `.env` with your keys (copy `.env.example`; see the comments in it).
@@ -87,6 +95,7 @@ run once, after the freeze tag `eval-freeze-1`.
 | S0: Altman Z'' alone | 0.80 [0.38, 0.96] | 0.60 [0.23, 0.88] |
 | S1: policy engine alone (no LLM) | 1.00 [0.57, 1.00] | 1.00 [0.57, 1.00] |
 | **S2: full agent, blind** | **1.00 [0.57, 1.00]** | **1.00 [0.57, 1.00]** |
+| S3: full agent, company named | 1.00 [0.57, 1.00] | 1.00 [0.57, 1.00] |
 
 95% Wilson intervals. Test bankruptcies: Big Lots (2024), Wolfspeed (2025), QVC Group, Sleep Number and Children's
 Place (2026); peers Ollie's, Diodes, Chewy, La-Z-Boy, Buckle.
@@ -101,11 +110,13 @@ Place (2026); peers Ollie's, Diodes, Chewy, La-Z-Boy, Buckle.
 | LLM calls per run / latency p50 | 6.6 / 56 s |
 | Leak probe named the company | 5 of 10 |
 
-Read with care: the sample is small, the policy engine alone also scores perfectly here, and the probe identified
+Naming the company (S3) changed no decision, so the outcomes are driven by the code-computed figures rather than the
+model's memory of these bankruptcies. Read with care: the sample is small, the policy engine alone also scores perfectly here, and the probe identified
 half of the blind companies. The agent's measurable contribution on this set is the cited investigation and the
 verified memo, not better accuracy than the rules. Full report: `eval/reports/latest.md`; failures and fixes:
-`docs/failure_analysis.md`; live smoke test: `eval/reports/smoke_latest.md`. Gold financials check: pending (see
-`eval/gold/CHECKLIST.md`).
+`docs/failure_analysis.md`; live smoke test: `eval/reports/smoke_latest.md`. Gold financials check: 37 of 39 figures for 4
+companies match the filed 10-K/10-Q statements within 0.5% (`python -m eval.gold_check`); the 2 misses are
+interest expense where the filer has no interest-expense tag and the pipeline falls back to cash interest paid.
 
 ## Research scripts
 

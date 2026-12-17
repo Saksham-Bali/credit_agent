@@ -1,6 +1,6 @@
 # Evaluation report
 
-Generated 2026-12-15T19:14:41.834312+00:00 at `eval-freeze-1`.
+Generated 2026-12-17T12:38:47.212784+00:00 at `eval-freeze-1-3-g62ebe59-dirty`.
 
 > Small sample; intervals are wide; results are indicative. Northwind Bank is fictional.
 
@@ -14,6 +14,7 @@ Generated 2026-12-15T19:14:41.834312+00:00 at `eval-freeze-1`.
 | S1 (dev) | 2/2 | 1.00 [0.34, 1.00] | 1.00 [0.34, 1.00] | 1.00 |
 | S2 (test) | 5/5 | 1.00 [0.57, 1.00] | 1.00 [0.57, 1.00] | 1.00 |
 | S2 (dev) | 2/2 | 1.00 [0.34, 1.00] | 1.00 [0.34, 1.00] | 1.00 |
+| S3 (test) | 5/5 | 1.00 [0.57, 1.00] | 1.00 [0.57, 1.00] | 1.00 |
 
 ### Per case: S0 (test)
 
@@ -100,6 +101,28 @@ Generated 2026-12-15T19:14:41.834312+00:00 at `eval-freeze-1`.
 **Leakage**: rate 0.25; metrics on non-leaked cases: {'n_distressed': 1, 'n_healthy': 2, 'tp': 1, 'tn': 2, 'recall': (1.0, 0.20654329147389294, 1.0), 'specificity': (1.0, 0.34237195288961925, 1.0), 'balanced_accuracy': 1.0}
 
 **Efficiency**: LLM calls/run mean 6.5; latency p50 47.63s, p95 47.63s
+
+### Per case: S3 (test)
+
+| Case | Role | Recommendation | Final rating | Flagged | Flags | Notch | Going concern | Leak |
+|---|---|---|---|---|---|---|---|---|
+| D03 | distressed | decline | 9 | True | NEG_EBITDA, NEG_FCF, REVENUE_DECLINE | 0 | not_found | None |
+| D04 | distressed | decline | 9 | True | NEG_EBITDA, NEG_FCF, ALTMAN_DISTRESS | 1 | not_found | None |
+| D05 | distressed | approve_with_exception | 8 | True | NEG_EBITDA, ALTMAN_DISTRESS | 0 | not_found | None |
+| D06 | distressed | decline | 10 | True | LEVERAGE_NEAR_LIMIT, COVERAGE_NEAR_LIMIT, CURRENT_RATIO_LOW, NEG_FCF, REVENUE_DECLINE, ALTMAN_DISTRESS | 1 | not_found | None |
+| D07 | distressed | decline | 10 | True | LEVERAGE_NEAR_LIMIT, COVERAGE_NEAR_LIMIT, CURRENT_RATIO_LOW, NEG_FCF, REVENUE_DECLINE, ALTMAN_DISTRESS | 1 | not_found | None |
+| H03 | healthy | approve | 1 | False |  | -1 | not_found | None |
+| H04 | healthy | approve | 3 | False | REVENUE_DECLINE | 0 | not_found | None |
+| H05 | healthy | approve_with_exception | 4 | False | CURRENT_RATIO_LOW, ALTMAN_DISTRESS | 0 | not_found | None |
+| H06 | healthy | approve | 3 | False | REVENUE_DECLINE | 0 | not_found | None |
+| H07 | healthy | approve | 1 | False |  | -1 | not_found | None |
+
+**Integrity (S3 (test))**: {'literal_number_failures': 0, 'lookahead': 0, 'v6': 0, 'v7': 0, 'mandatory_uncovered': 0}; first-try verification pass rate 0.70; mean groundedness 0.96
+; claims supported 0.90 (partial 5, unsupported 0).
+
+**Leakage**: rate None; metrics on non-leaked cases: {'n_distressed': 5, 'n_healthy': 5, 'tp': 5, 'tn': 5, 'recall': (1.0, 0.5655085052479191, 1.0), 'specificity': (1.0, 0.5655085052479191, 1.0), 'balanced_accuracy': 1.0}
+
+**Efficiency**: LLM calls/run mean 6.4; latency p50 42.85s, p95 50.97s
 
 ## Edge cases
 

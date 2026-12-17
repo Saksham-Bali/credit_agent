@@ -2,46 +2,47 @@
  "case_id": "D01",
  "cik": 886158,
  "as_of": "2022-04-24",
+ "method": "Each figure located on the named line of the filed 10-K/10-Q document (HTML), not taken from XBRL; TTM combined from the filed figures.",
  "values": {
   "revenue": {
-   "value": null,
-   "source": ""
+   "value": 7867778000.0,
+   "source": "Net sales / net revenues - 10-K filed 2022-04-21 https://www.sec.gov/Archives/edgar/data/886158/000088615822000047/0000886158-22-000047-index.htm (2021-02-28..2022-02-26: 7,867,778K)"
   },
   "operating_income": {
-   "value": null,
-   "source": ""
+   "value": -407578000.0,
+   "source": "Operating income (loss) - 10-K filed 2022-04-21 https://www.sec.gov/Archives/edgar/data/886158/000088615822000047/0000886158-22-000047-index.htm (2021-02-28..2022-02-26: 407,578K)"
   },
   "d_and_a": {
-   "value": null,
-   "source": ""
+   "value": 293626000.0,
+   "source": "Depreciation and amortization (cash flow statement) - 10-K filed 2022-04-21 https://www.sec.gov/Archives/edgar/data/886158/000088615822000047/0000886158-22-000047-index.htm (2021-02-28..2022-02-26: 293,626K)"
   },
   "interest_expense": {
-   "value": null,
-   "source": ""
-  },
-  "total_debt": {
-   "value": null,
-   "source": ""
-  },
-  "cash": {
-   "value": null,
-   "source": ""
-  },
-  "current_assets": {
-   "value": null,
-   "source": ""
-  },
-  "current_liabilities": {
-   "value": null,
-   "source": ""
-  },
-  "total_assets": {
-   "value": null,
-   "source": ""
+   "value": 64702000,
+   "source": "10-K FY2021 income statement: Interest expense, net $64,702K (pipeline used cash interest paid)"
   },
   "cfo": {
-   "value": null,
-   "source": ""
+   "value": 17854000.0,
+   "source": "Net cash provided by (used in) operating activities - 10-K filed 2022-04-21 https://www.sec.gov/Archives/edgar/data/886158/000088615822000047/0000886158-22-000047-index.htm (2021-02-28..2022-02-26: 17,854K)"
+  },
+  "total_debt": {
+   "value": 1217717000.0,
+   "source": "Long-term debt (+ finance lease liabilities) - 10-K filed 2022-04-21 https://www.sec.gov/Archives/edgar/data/886158/000088615822000047/0000886158-22-000047-index.htm (..2022-02-26: 1,179,776K); 10-K filed 2022-04-21 https://www.sec.gov/Archives/edgar/data/886158/000088615822000047/0000886158-22-000047-index.htm (..2022-02-26: 37,941K)"
+  },
+  "cash": {
+   "value": 439496000.0,
+   "source": "Cash and cash equivalents - 10-K filed 2022-04-21 https://www.sec.gov/Archives/edgar/data/886158/000088615822000047/0000886158-22-000047-index.htm (..2022-02-26: 439,496K)"
+  },
+  "current_assets": {
+   "value": 2363154000.0,
+   "source": "Total current assets - 10-K filed 2022-04-21 https://www.sec.gov/Archives/edgar/data/886158/000088615822000047/0000886158-22-000047-index.htm (..2022-02-26: 2,363,154K)"
+  },
+  "current_liabilities": {
+   "value": 2074787000.0,
+   "source": "Total current liabilities - 10-K filed 2022-04-21 https://www.sec.gov/Archives/edgar/data/886158/000088615822000047/0000886158-22-000047-index.htm (..2022-02-26: 2,074,787K)"
+  },
+  "total_assets": {
+   "value": 5130572000.0,
+   "source": "Total assets - 10-K filed 2022-04-21 https://www.sec.gov/Archives/edgar/data/886158/000088615822000047/0000886158-22-000047-index.htm (..2022-02-26: 5,130,572K)"
   }
  }
 }

@@ -65,12 +65,20 @@ both.
   Fixed: only legal suffixes are stripped.
 - Groq retired the configured model; the gateway's fallback chain kept runs working while it was replaced.
 
+## Found by the gold check
+
+- **Interest expense on a cash basis:** Bed Bath & Beyond and Williams-Sonoma do not tag interest expense, so the
+  pipeline fell back to cash interest paid ($66.0M vs $64.7M; $3.1M vs $1.9M on the income statement). These are the
+  only 2 of 39 gold figures outside 0.5%. Fix for the next freeze: try the net interest tags
+  (`InterestIncomeExpenseNet`, `InterestIncomeExpenseNonoperatingNet`) before the cash-paid tag.
+
 ## Known limitations of the results
 
 - **Leakage:** the probe named the company in 5 of 10 blind test cases (for example "Cree" for Wolfspeed, "Select
   Comfort" for Sleep Number). Scrubbing names is not enough for famous companies; industry, size and year identify
   them. Four of the five test bankruptcies are after the models' training data, which limits how much memory can
-  help, but the leak rate should be read alongside the results.
+  help, but the leak rate should be read alongside the results. The S3 run (company named) made exactly the same decisions as
+  the blind run, which suggests memory is not what drives the outcomes.
 - **Small sample:** 5 distressed and 5 healthy test cases; Wilson intervals are wide (a perfect score has a lower
   bound of 0.57).
 - **The policy engine alone also scored perfectly** on this set. The agent's measurable value here is the cited

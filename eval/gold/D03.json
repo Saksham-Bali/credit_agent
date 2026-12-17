@@ -2,46 +2,47 @@
  "case_id": "D03",
  "cik": 768835,
  "as_of": "2023-09-11",
+ "method": "Each figure located on the named line of the filed 10-K/10-Q document (HTML), not taken from XBRL; TTM combined from the filed figures.",
  "values": {
   "revenue": {
-   "value": null,
-   "source": ""
+   "value": 5010332000.0,
+   "source": "Net sales / net revenues - 10-K filed 2023-03-28 https://www.sec.gov/Archives/edgar/data/768835/000076883523000033/0000768835-23-000033-index.htm (2022-01-30..2023-01-28: 5,468,329K); 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (2023-01-29..2023-07-29: 2,262,938K); 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (2022-01-30..2022-07-30: 2,720,935K) | TTM = FY + YTD - prior YTD"
   },
   "operating_income": {
-   "value": null,
-   "source": ""
+   "value": -522132000.0,
+   "source": "Operating income (loss) - 10-K filed 2023-03-28 https://www.sec.gov/Archives/edgar/data/768835/000076883523000033/0000768835-23-000033-index.htm (2022-01-30..2023-01-28: 261,500K); 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (2023-01-29..2023-07-29: 383,266K); 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (2022-01-30..2022-07-30: 122,634K) | TTM = FY + YTD - prior YTD"
   },
   "d_and_a": {
-   "value": null,
-   "source": ""
+   "value": 160491000.0,
+   "source": "Depreciation and amortization (cash flow statement) - 10-K filed 2023-03-28 https://www.sec.gov/Archives/edgar/data/768835/000076883523000033/0000768835-23-000033-index.htm (2022-01-30..2023-01-28: 156,427K); 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (2023-01-29..2023-07-29: 79,216K); 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (2022-01-30..2022-07-30: 75,152K) | TTM = FY + YTD - prior YTD"
   },
   "interest_expense": {
-   "value": null,
-   "source": ""
-  },
-  "total_debt": {
-   "value": null,
-   "source": ""
-  },
-  "cash": {
-   "value": null,
-   "source": ""
-  },
-  "current_assets": {
-   "value": null,
-   "source": ""
-  },
-  "current_liabilities": {
-   "value": null,
-   "source": ""
-  },
-  "total_assets": {
-   "value": null,
-   "source": ""
+   "value": 33950000.0,
+   "source": "Interest expense - 10-K filed 2023-03-28 https://www.sec.gov/Archives/edgar/data/768835/000076883523000033/0000768835-23-000033-index.htm (2022-01-30..2023-01-28: 20,280K); 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (2023-01-29..2023-07-29: 20,324K); 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (2022-01-30..2022-07-30: 6,654K) | TTM = FY + YTD - prior YTD"
   },
   "cfo": {
-   "value": null,
-   "source": ""
+   "value": -159488000.0,
+   "source": "Net cash provided by (used in) operating activities - 10-K filed 2023-03-28 https://www.sec.gov/Archives/edgar/data/768835/000076883523000033/0000768835-23-000033-index.htm (2022-01-30..2023-01-28: 144,286K); 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (2023-01-29..2023-07-29: 150,611K); 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (2022-01-30..2022-07-30: 135,409K) | TTM = FY + YTD - prior YTD"
+  },
+  "total_debt": {
+   "value": 493200000.0,
+   "source": "Long-term debt (+ finance lease liabilities) - 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (..2023-07-29: 493,200K)"
+  },
+  "cash": {
+   "value": 46034000.0,
+   "source": "Cash and cash equivalents - 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (..2023-07-29: 46,034K)"
+  },
+  "current_assets": {
+   "value": 1129161000.0,
+   "source": "Total current assets - 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (..2023-07-29: 1,129,161K)"
+  },
+  "current_liabilities": {
+   "value": 838795000.0,
+   "source": "Total current liabilities - 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (..2023-07-29: 838,795K)"
+  },
+  "total_assets": {
+   "value": 3379688000.0,
+   "source": "Total assets - 10-Q filed 2023-09-06 https://www.sec.gov/Archives/edgar/data/768835/000076883523000104/0000768835-23-000104-index.htm (..2023-07-29: 3,379,688K)"
   }
  }
 }
