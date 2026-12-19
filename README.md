@@ -7,6 +7,37 @@ mock booking.
 
 > Educational analysis of public data; not credit advice; Northwind Bank is fictional.
 
+## Run it in one command (no API keys, no internet)
+
+Needs only [Docker Desktop](https://www.docker.com/products/docker-desktop/). Clone the repo, then:
+
+```powershell
+.\start.ps1 -Offline                      # Windows PowerShell; opens the website when ready
+```
+
+```bash
+OFFLINE_DEMO=on docker compose up -d --build   # macOS / Linux, then open http://localhost:8501
+```
+
+The first build takes a few minutes; nothing needs configuring or typing. Open **http://localhost:8501**, pick one of
+the five prepared requests on **New request**, and follow it through review:
+
+| Prepared request | What happens |
+|---|---|
+| Target, $50M revolver | Approve with exception (current ratio below the retail minimum); L1 and L2 approval, then booked |
+| Rite Aid, one year before its bankruptcy | Decline (rating 10): negative EBITDA, distress signals |
+| Big Lots, one year before its bankruptcy | Decline (rating 9) |
+| JPMorgan Chase | Out of scope: banks are an excluded sector |
+| Target with an injected instruction in its 10-K | Passage quarantined and never shown to the model; senior approval required |
+
+Offline mode runs the real workflow on frozen SEC/FRED snapshots and replays model responses recorded once with the
+real models. Reviews, approvals, the audit log and booking all work as normal. Stop with `.\start.ps1 -Stop` or
+`docker compose down`. Free-text requests on live data need [live mode](#live-mode-your-own-api-keys-any-request).
+
+**Where to look:** slides `docs/slides/credit_agent.pptx` · evaluation `eval/reports/latest.md` · design
+`docs/design_decisions.md` · what broke and what still fails `docs/failure_analysis.md` · credit basics
+`docs/domain_primer.md`.
+
 ## How it meets the brief
 
 | # | Brief | What delivers it | Where |
@@ -48,21 +79,7 @@ decide in code only and redrafts the memo only if the recommendation changes.
 |---|---|---|
 | ![request detail](docs/img/02_request_detail.jpg) | ![trace](docs/img/04_investigation_trace.jpg) | ![audit](docs/img/05_audit_log.jpg) |
 
-Slides: `docs/slides/credit_agent.pptx`.
-
-## Quick start: offline demo (no keys, no internet)
-
-```powershell
-.\start.ps1 -Offline
-```
-
-Starts everything in Docker and opens **http://localhost:8501** with nothing to configure or type. The website offers
-five prepared requests (Target, Rite Aid and Big Lots a year before their bankruptcies, JPMorgan out of scope, and a
-filing with an injected instruction). They run the real workflow on frozen SEC/FRED snapshots, replaying model
-responses recorded once with `python -m scripts.record_demo`. Reviews, approvals and booking work as normal. Free-text
-requests need live mode.
-
-## Quick start: live mode (one command)
+## Live mode (your own API keys, any request)
 
 Prerequisites: Docker Desktop running, and a `.env` file: copy `.env.example` and fill the five values marked
 REQUIRED (free Gemini, Groq and FRED keys, an SEC contact line, and any API key string).
