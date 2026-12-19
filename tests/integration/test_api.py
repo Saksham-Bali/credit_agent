@@ -24,7 +24,7 @@ def components(tmp_path, booker=None):
         store = Store(tmp_path / "app.db")
         llm = FakeLLM()
 
-        def deps():
+        def deps(case=None):
             return Deps(provider=FakeProvider(), llm=llm, judge=llm, policy_index=policy_index(),
                         index_cache_dir=tmp_path / "idx", book_fn=booker)
 

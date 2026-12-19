@@ -72,9 +72,10 @@ class Runner:
         self.timeout_s = timeout_s
         self.locks: dict[str, asyncio.Lock] = {}
         self.tasks: dict[str, asyncio.Task] = {}
+        self.cases: dict[str, str] = {}  # offline demo: run_id -> snapshot case
 
     def _cfg(self, run_id: str) -> dict:
-        return {"configurable": {"thread_id": run_id, "deps": self.deps_factory()}}
+        return {"configurable": {"thread_id": run_id, "deps": self.deps_factory(self.cases.get(run_id))}}
 
     def state(self, run_id: str) -> dict:
         snap = self.graph.get_state({"configurable": {"thread_id": run_id}})
@@ -90,8 +91,10 @@ class Runner:
         self.store.update_run(run_id, status, st.get("status_reason"), summary, result)
         return st
 
-    async def start(self, text: str, requester_id: str, as_of: str | None) -> str:
+    async def start(self, text: str, requester_id: str, as_of: str | None, case: str | None = None) -> str:
         run_id = uuid.uuid4().hex[:16]
+        if case:
+            self.cases[run_id] = case
         self.store.create_run(run_id, requester_id, text)
         init = {"run_id": run_id, "request_text": text, "requester_id": requester_id, "as_of_override": as_of,
                 "mode": "live", "blind": False}

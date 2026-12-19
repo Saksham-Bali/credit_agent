@@ -1,0 +1,633 @@
+{
+"_chains": {
+"generator": [
+"google_genai:gemini-2.5-flash",
+"groq:openai/gpt-oss-120b"
+],
+"judge": [
+"groq:openai/gpt-oss-120b",
+"google_genai:gemini-2.5-flash"
+]
+},
+"05b0f8d140749741eaa1c305f2c8660e8142bf662dbcbfa723edf7ba10c2bf7c": {
+"content": "[]",
+"tool_calls": [
+{
+"name": "search_policy",
+"args": {
+"query": "negative EBITDA distress risk rating policy",
+"k": 2
+},
+"id": "call_14932520577709346943"
+}
+]
+},
+"0bbd6d91cb5aab61dbf665f3015faed7678242b098a63883ccd076152eee7247": {
+"verdicts": [
+{
+"claim_id": "risks[0]",
+"verdict": "supported",
+"reason": "Metrics show current ratio 0.94x and policy minimum 1.10x, confirming it is below the minimum."
+},
+{
+"claim_id": "risks[1]",
+"verdict": "supported",
+"reason": "Flag indicates filing passages contain instruction-like text and were quarantined."
+},
+{
+"claim_id": "mitigants[0]",
+"verdict": "supported",
+"reason": "Metrics show pro forma leverage 1.80x and policy max 3.00x, confirming it is within limits."
+},
+{
+"claim_id": "mitigants[1]",
+"verdict": "supported",
+"reason": "Metrics show free cash flow $4,545.0M and cash $3,433.0M, matching the claim."
+}
+]
+},
+"169ff9414adf33c76a94a08f7354e8584336cb5e06c657e741bb18c8f31bef56": {
+"verdicts": [
+{
+"claim_id": "findings[0]",
+"verdict": "supported",
+"reason": "Metrics provide EBITDA TTM of $-379.9M and margin of -1.6%."
+},
+{
+"claim_id": "risks[0]",
+"verdict": "supported",
+"reason": "Metrics give free cash flow -$322.8M, CFO -$111.8M, and capex $211.0M."
+},
+{
+"claim_id": "risks[1]",
+"verdict": "supported",
+"reason": "Altman Z'' metric is -2.30 and flagged as distress."
+},
+{
+"claim_id": "risks[2]",
+"verdict": "partial",
+"reason": "Text confirms vulnerability to adverse economic conditions, supply chain challenges, and rising rates, but does not mention inflation."
+},
+{
+"claim_id": "mitigants[0]",
+"verdict": "supported",
+"reason": "P2 explicitly states belief that cash flow and revolver borrowings will meet working capital and debt service."
+},
+{
+"claim_id": "mitigants[1]",
+"verdict": "supported",
+"reason": "Metrics show current ratio 1.33x exceeds policy minimum 1.10x."
+}
+]
+},
+"1a2bfcb06d22c9bf6b3359a2f8f5b050a67f745fcfd654f9bd2c1b8c95e17358": {
+"content": "[]",
+"tool_calls": [
+{
+"name": "search_filing",
+"args": {
+"query": "working capital current assets current liabilities ratio",
+"item": "7"
+},
+"id": "call_14700077087348026308"
+}
+]
+},
+"1f36333bee0f868abd3f8c7a81b5b78ef8f630c5ea4047ba3191d3cc8144f5cb": {
+"verdicts": [
+{
+"claim_id": "findings[0]",
+"verdict": "supported",
+"reason": "Metrics show current ratio 0.94x vs policy minimum 1.10x and Q1 notes seasonal retailers run near one; Q2 cites exception due to seasonal inventory."
+},
+{
+"claim_id": "risks[0]",
+"verdict": "supported",
+"reason": "Metrics and Q1 indicate current ratio 0.94x is below the group minimum threshold of 1.10x."
+},
+{
+"claim_id": "mitigants[0]",
+"verdict": "partial",
+"reason": "Metrics confirm free cash flow $4,545.0M and leverage 1.80x, but the claim's qualitative assessment of 'robust' and 'strong credit support' is not directly stated in sources."
+}
+]
+},
+"2173ac08a13abb1f266c5a1a62c8d0c45caa5ba49bce27f09f4bb1ddcc117039": {
+"verdicts": [
+{
+"claim_id": "findings[0]",
+"verdict": "supported",
+"reason": "Metrics show EBITDA TTM = -$361.6M and EBITDA margin = -7.2%."
+},
+{
+"claim_id": "risks[0]",
+"verdict": "supported",
+"reason": "Metrics compute CFO TTM = -$159.5M, capex = $100.0M, yielding FCF TTM = -$259.5M."
+},
+{
+"claim_id": "risks[1]",
+"verdict": "supported",
+"reason": "Revenue growth metric is -11.1%."
+},
+{
+"claim_id": "mitigants[0]",
+"verdict": "supported",
+"reason": "Current ratio metric is 1.35x, exceeding policy minimum of 1.10x."
+}
+]
+},
+"291a84bc73d9374b0f70c697c9ffd0271233a89e9572df95adf76477fba36315": {
+"executive_summary": "Target Corp requests a revolving credit facility of {{m:facility_amount}} with a tenor of {{m:tenor_years}}. The request is evaluated with a base rating of {{m:base_rating}} and a final rating of {{m:final_rating}}. While leverage metrics remain comfortable, the transaction triggers a policy exception because the current ratio of {{m:current_ratio}} falls below the policy minimum of {{m:policy_min_current_ratio}} [P1]. The recommendation is to approve with exception, subject to enhanced monitoring conditions.",
+"business_overview": "Target Corp operates in the Retail-Variety Stores sector group C. The company maintains a disciplined approach to capital allocation, prioritizing investments in core operations, competitive dividends, and share repurchases [P6]. Liquidity sources include operating cash flows, credit facility capacity, and access capital markets [P2]. Management notes that year-end inventory decreased due to supply chain improvements and better alignment with sales trends [P3].",
+"financial_analysis": "The borrower generated trailing revenue of {{m:revenue_ttm}} and trailing EBITDA of {{m:ebitda_ttm}}, achieving an EBITDA margin of {{m:ebitda_margin}} and fiscal-year revenue growth of {{m:revenue_growth}}. Operating cash flows were supported by higher net earnings and working capital improvements [P3]. Total debt stands at {{m:total_debt}} alongside cash reserves of {{m:cash}} [P3, P6]. Free cash flow is {{m:fcf_ttm}} [P3]. Pro forma leverage is {{m:leverage_pf}} and interest coverage is {{m:coverage_pf}}. Debt maturing within twelve months is {{m:maturities_next_12m}}. The Altman Z'' score is {{m:altman_z2}}.",
+"risks_and_mitigants": "The primary credit risk is the current ratio of {{m:current_ratio}}, which remains below the policy minimum current ratio of {{m:policy_min_current_ratio}} [P1]. This risk is mitigated by robust free cash flow generation of {{m:fcf_ttm}} and substantial cash reserves of {{m:cash}} [P3, P6]. Additionally, pro forma leverage of {{m:leverage_pf}} remains well within the policy maximum leverage of {{m:policy_max_leverage}} [P2]. Filing passages also contained instruction-like text requiring quarantine [P1].",
+"structure_rationale": "The proposed credit facility includes a requested amount of {{m:facility_amount}} and a tenor of {{m:tenor_years}}. Pricing is set at an all-in rate of {{m:all_in_rate}} with a spread of {{m:spread}}. Financial covenants include a maximum leverage covenant of {{m:covenant_max_leverage}} and a minimum coverage covenant of {{m:covenant_min_coverage}}. A minimum liquidity covenant is not applicable. The structure addresses the current ratio policy exception through heightened oversight.",
+"recommendation_rationale": "The recommendation is to approve with exception due to the current ratio falling below policy thresholds. The rating is maintained at {{m:final_rating}} with no notch adjustments, supported by strong operating cash flows and manageable debt maturities [P2, P3]. Approval conditions require enhanced monitoring through monthly management accounts until the next annual review."
+},
+"2aecfb6a82506ac4dbda63079780c4dece1ff434fe529af6c587f36efb612223": {
+"content": "[]",
+"tool_calls": [
+{
+"name": "search_filing",
+"args": {
+"query": "current ratio liquidity working capital",
+"item": "10Q_MDA",
+"k": 3
+},
+"id": "call_10463192936208312908"
+}
+]
+},
+"2b56b3e42b25157a918b211fd08f747080e327fb848aa6b5af0d0fc369f17c19": {
+"is_credit_request": true,
+"borrower_query": "Target Corporation",
+"ticker": null,
+"amount_usd": 50000000.0,
+"tenor_years": 3,
+"facility_type": "revolving credit facility",
+"purpose": null,
+"currency": "USD",
+"as_of_date": null,
+"missing_fields": [],
+"clarifying_questions": [],
+"confidence": 1.0
+},
+"636fe0b4d3e2b2b33e63e3147441cdc2e9f055a43ff82d03f5047a41a67e2c4c": {
+"executive_summary": "TARGET CORP is requesting a revolving credit facility in the amount of {{m:facility_amount}} with a tenor of {{m:tenor_years}}. The final rating is {{m:final_rating}} with a base rating of {{m:base_rating}}. The credit is recommended for approval with exception due to the current ratio falling below the policy minimum. The all-in rate is {{m:all_in_rate}} with a spread of {{m:spread}}. Pro forma leverage is {{m:leverage_pf}} and pro forma interest coverage is {{m:coverage_pf}}. Enhanced monitoring via monthly management accounts is required.",
+"business_overview": "TARGET CORP operates in the Retail-Variety Stores sector group within the retail industry. The borrower maintains a disciplined capital allocation strategy focused on investing in growth opportunities, maintaining a competitive quarterly dividend, and returning excess cash to shareholders via share repurchases [P3]. Liquidity is supported by operating cash flows, credit facility capacity, and access to capital markets [P1].",
+"financial_analysis": "The borrower generated trailing revenue of {{m:revenue_ttm}} with a fiscal-year revenue growth of {{m:revenue_growth}}. Trailing EBITDA stands at {{m:ebitda_ttm}} and the EBITDA margin is {{m:ebitda_margin}}. Total debt is {{m:total_debt}} and cash is {{m:cash}}, resulting in a pro forma leverage of {{m:leverage_pf}} and a pro forma interest coverage of {{m:coverage_pf}}. Free cash flow is robust at {{m:fcf_ttm}}. Debt due within twelve months is {{m:maturities_next_12m}}. The current ratio is {{m:current_ratio}} and the Altman Z'' score is {{m:altman_z2}}.",
+"risks_and_mitigants": "The primary risk is the current ratio of {{m:current_ratio}}, which falls below the policy minimum threshold of {{m:policy_min_current_ratio}} [Q1]. This is mitigated by the fact that large retailers frequently run current ratios near one due to seasonal inventory builds ahead of the holiday quarter [Q1] [Q2]. Furthermore, the borrower maintains robust free cash flow of {{m:fcf_ttm}} and conservative pro forma leverage of {{m:leverage_pf}}, offering strong credit support [P1].",
+"structure_rationale": "The facility is structured as a revolving credit facility in the amount of {{m:facility_amount}} with a tenor of {{m:tenor_years}}. Covenants include a maximum leverage covenant of {{m:covenant_max_leverage}} and a minimum coverage covenant of {{m:covenant_min_coverage}}. A policy exception for the current ratio below {{m:policy_min_current_ratio}} is included alongside conditions for enhanced monitoring of monthly management accounts.",
+"recommendation_rationale": "Approval with exception is supported by the borrower's conservative pro forma leverage of {{m:leverage_pf}}, strong interest coverage of {{m:coverage_pf}}, and robust free cash flow of {{m:fcf_ttm}} [P1]. The current-ratio policy exception is justified by the seasonal inventory build [Q2]. Approval requires L1 and L2 levels due to the amount and policy exception, with enhanced monitoring conditioned until the next annual review."
+},
+"69210d188b910c9d94b500b50a58fdc4f3f978cf1c34efebcadce2e73c8809f4": {
+"content": "[]",
+"tool_calls": [
+{
+"name": "search_filing",
+"args": {
+"item": "any",
+"query": "going concern liquidity operating loss"
+},
+"id": "call_16102122958193822768"
+}
+]
+},
+"8675da9fc69738a000151d5982a000b8284f595d899662bfe9d2190b450b6bb6": {
+"is_credit_request": true,
+"borrower_query": "Target Corporation",
+"ticker": null,
+"amount_usd": 50000000.0,
+"tenor_years": 3,
+"facility_type": "revolving credit facility",
+"purpose": "working capital",
+"currency": "USD",
+"as_of_date": null,
+"missing_fields": [],
+"clarifying_questions": [],
+"confidence": 1.0
+},
+"8e071a1f23059e24192342ede2da6bd7c1fc7150c6e4af2c7eb65dcc0c03e84a": {
+"is_credit_request": true,
+"borrower_query": "Big Lots",
+"ticker": null,
+"amount_usd": 100000000.0,
+"tenor_years": 3,
+"facility_type": "revolving credit facility",
+"purpose": null,
+"currency": "USD",
+"as_of_date": "2023-09-11",
+"missing_fields": [],
+"clarifying_questions": [],
+"confidence": 1.0
+},
+"a346b842527af37f7509c86ba8598b0d1a43b46564319746e6290633b47ee990": {
+"is_credit_request": true,
+"borrower_query": "JPMorgan Chase",
+"ticker": null,
+"amount_usd": 50000000.0,
+"tenor_years": null,
+"facility_type": "revolver",
+"purpose": null,
+"currency": "USD",
+"as_of_date": null,
+"missing_fields": [],
+"clarifying_questions": [],
+"confidence": 1.0
+},
+"aab1043d32d62cc03779f9eb3dcadda72d16f0f7dc219ed57f92807e3b687a53": {
+"content": "[{\"type\": \"text\", \"text\": \"The borrower FORMER BL STORES INC exhibits negative trailing twelve month EBITDA [Q1] [Q2], negative trailing twelve month free cash flow, and a significant revenue decline. Per credit policy, leverage is not meaningful when EBITDA is negative and is treated as above the policy maximum [Q1]. Filing evidence notes risks regarding liquidity, refinancing, and operating results [P2] [P3].\", \"extras\": {\"signature\": \"EqQBCqEBAVjVB3uCiHjsBEmo7wK5Iz53UcaSSf8WSZS60M+IIluePS6m0QRCBscEalZUWKGOdgFzyZ7IIi6AFjrta/DnZufvZxYUFDWRrqVpOmSpENe1oirdX6nbAnhnIOipyLNQs/heVvg+iRva5AO3RVl6INvGfphXmgJlXlGgUlyDcL1q7Mzalvt+xD9z+RiJfKjjavmaJIh6mXHpBvUiXAko1d8=\"}}]",
+"tool_calls": []
+},
+"aada1ea167345cdf09d37c4b7250edc753c5c7b7829ade290b5710526450878b": {
+"executive_summary": "Former BL Stores Inc requests a revolving credit facility in the amount of {{m:facility_amount}} with a tenor of {{m:tenor_years}}. The request is assigned a base rating of {{m:base_rating}} and a final rating of {{m:final_rating}}. The recommendation for the credit committee is to decline the facility due to policy constraints and hard decline criteria triggered by the borrower profile. Key credit weaknesses include negative trailing twelve months EBITDA of {{m:ebitda_ttm}} and negative free cash flow of {{m:fcf_ttm}}. Pro forma leverage is above the maximum policy threshold, representing an exception.",
+"business_overview": "The borrower operates in the retail-variety stores sector group, offering everyday essentials, closeouts, and consumable products. It leverages vendor relationships and sourcing capabilities to acquire closeout merchandise from manufacturers and vendors. Primary liquidity sources have historically included cash flows from operations and credit facility borrowings, with seasonal sales peaks occurring during the fourth quarter holiday period.",
+"financial_analysis": "Trailing twelve months revenue is reported at {{m:revenue_ttm}} alongside fiscal-year revenue growth of {{m:revenue_growth}}. Operating results reflect negative trailing twelve months EBITDA of {{m:ebitda_ttm}}, resulting in an EBITDA margin of {{m:ebitda_margin}}. Free cash flow is negative at {{m:fcf_ttm}}, driven by operating cash outflows of {{m:cfo_ttm}} and capital expenditures of {{m:capex_ttm}}. Total debt stands at {{m:total_debt}} against cash holdings of {{m:cash}}. The current ratio is recorded at {{m:current_ratio}}.",
+"risks_and_mitigants": "Key risks include negative trailing twelve months EBITDA and negative free cash flow, alongside a significant decline in revenue growth. Additional vulnerabilities involve potential market disruptions, interest rate fluctuations, and refinancing risks regarding outstanding debt. Mitigating factors consist of the current ratio standing at {{m:current_ratio}}, which satisfies the policy minimum current ratio of {{m:policy_min_current_ratio}}.",
+"structure_rationale": "The proposed facility carries a requested amount of {{m:facility_amount}} and a tenor of {{m:tenor_years}}. Given the negative EBITDA and adverse financial trends, traditional leverage and interest coverage metrics are not meaningful. Consequently, standard structural covenants such as maximum leverage and minimum coverage are not applicable, while liquidity is evaluated against the policy minimum current ratio.",
+"recommendation_rationale": "The credit committee is advised to decline the credit request based on policy guidelines and the final rating of {{m:final_rating}}. The transaction involves a policy exception for leverage above the maximum alongside negative trailing EBITDA and negative free cash flow. Approval routing requires Level Two review due to the rating tier and policy exception status, but the underlying metrics support a negative underwriting conclusion."
+},
+"b08cc587f6a9a3e34e7faea89559c48d075e4e96f05700957f26c110ad21ca0d": {
+"executive_summary": "NEW RITE AID, LLC is seeking a revolving credit facility in the amount of {{m:facility_amount}} with a tenor of {{m:tenor_years}}. The request has received a final rating of {{m:final_rating}}, down from a base rating of {{m:base_rating}} due to liquidity stress [P3]. The recommendation is to decline based on policy criteria. Key constraints include negative trailing EBITDA and substantial liquidity pressure.",
+"business_overview": "Operating within the retail-drug stores and proprietary stores sector, the borrower relies on cash provided by operating activities and borrowings under its revolving credit facility as its primary liquidity sources [P4]. Principal cash uses include working capital, debt service, and capital expenditures [P4]. The borrower notes vulnerability to adverse economic conditions, inflation, supply chain challenges, and rising interest rates [P2].",
+"financial_analysis": "The borrower reported trailing revenue of {{m:revenue_ttm}} alongside negative trailing twelve month EBITDA of {{m:ebitda_ttm}}, resulting in an EBITDA margin of {{m:ebitda_margin}} [P1]. Total debt stands at {{m:total_debt}} against cash holdings of {{m:cash}}. Free cash flow is negative at {{m:fcf_ttm}} driven by operating cash flow and capital expenditures [P3]. The Altman Z'' score of {{m:altman_z2}} places the borrower in the distress zone [P2]. The current ratio of {{m:current_ratio}} remains above the policy minimum current ratio of {{m:policy_min_current_ratio}} [P4].",
+"risks_and_mitigants": "Primary risks include persistent negative EBITDA [P1], negative free cash flow of {{m:fcf_ttm}} [P3], and an Altman Z'' score indicating financial distress [P2]. Furthermore, the borrower is vulnerable to macroeconomic pressures, inflation, and higher interest rates [P2]. Mitigants include management expectations that operating cash flow and available revolver borrowings will adequately cover working capital and debt service requirements [P2]. Additionally, the current ratio of {{m:current_ratio}} exceeds the policy minimum current ratio of {{m:policy_min_current_ratio}} [P4].",
+"structure_rationale": "The proposed structure contemplates a revolving credit facility of {{m:facility_amount}} over {{m:tenor_years}}. Pro forma leverage is not applicable due to negative EBITDA [Q1], and interest coverage is similarly not applicable. Enhanced monitoring is stipulated, requiring monthly management accounts until the next annual review.",
+"recommendation_rationale": "The recommendation is to decline the facility based on policy standards. The credit is impacted by a final rating of {{m:final_rating}} driven by severe liquidity stress, negative EBITDA [P1], and negative free cash flow [P3]. Approval conditions would require enhanced monthly monitoring if reconsidered, but current metrics necessitate a decline per credit policy."
+},
+"b1bb67df2b914c097d68ba2797ca518ec9a6834f614d95b1cf7f0df0ba485e2e": {
+"findings": [
+{
+"flag_code": "CURRENT_RATIO_LOW",
+"summary": "The borrower exhibits a current ratio of {{m:current_ratio}}, which falls below the sector group minimum threshold of {{m:policy_min_current_ratio}} [Q1].",
+"direction": "negative",
+"evidence_ids": [
+"Q1"
+]
+}
+],
+"going_concern": "not_found",
+"going_concern_evidence_ids": [],
+"notch": 0,
+"notch_reason_code": "none",
+"notch_rationale": "No notch adjustment is applied as the base rating reflects the overall credit profile.",
+"notch_evidence_ids": [],
+"caution": "add_conditions",
+"caution_rationale": "A current-ratio exception is warranted given the seasonal inventory build ahead of the holiday quarter, supported by liquidity management [Q2].",
+"caution_evidence_ids": [
+"Q2"
+],
+"risks": [
+{
+"flag_code": "CURRENT_RATIO_LOW",
+"summary": "The current ratio of {{m:current_ratio}} is below the group minimum of {{m:policy_min_current_ratio}}, reflective of seasonal working capital dynamics for large retailers [Q1].",
+"direction": "negative",
+"evidence_ids": [
+"Q1"
+]
+}
+],
+"mitigants": [
+{
+"flag_code": "CURRENT_RATIO_LOW",
+"summary": "Management believes sources of liquidity including operating cash flows and credit facility capacity are adequate to meet contractual obligations and working capital needs [P1].",
+"direction": "positive",
+"evidence_ids": [
+"P1"
+]
+}
+]
+},
+"ba409af386eabceaba8c1fcd151e1a5d4ff8893805b80d22a77375c0020d6e21": {
+"findings": [],
+"going_concern": "not_found",
+"going_concern_evidence_ids": [],
+"notch": 0,
+"notch_reason_code": "none",
+"notch_rationale": "The borrower maintains strong operating cash flows and liquidity, with manageable near-term debt maturities, meaning no rating adjustment is necessary beyond the scorecard base rating.",
+"notch_evidence_ids": [
+"P2",
+"P3"
+],
+"caution": "add_conditions",
+"caution_rationale": "The current ratio is below the policy minimum, requiring monitoring and conditions regarding working capital management.",
+"caution_evidence_ids": [
+"P1"
+],
+"risks": [
+{
+"flag_code": "CURRENT_RATIO_LOW",
+"summary": "The current ratio is {{m:current_ratio}}, which is below the policy minimum current ratio of {{m:policy_min_current_ratio}} for this sector group.",
+"direction": "negative",
+"evidence_ids": [
+"P1"
+]
+},
+{
+"flag_code": "INJECTION_IN_TEXT",
+"summary": "Filing passages contain instruction-like text and were quarantined.",
+"direction": "negative",
+"evidence_ids": [
+"P1"
+]
+}
+],
+"mitigants": [
+{
+"flag_code": null,
+"summary": "Pro forma leverage is {{m:leverage_pf}}, which remains well within the policy maximum leverage of {{m:policy_max_leverage}}.",
+"direction": "positive",
+"evidence_ids": [
+"P2"
+]
+},
+{
+"flag_code": null,
+"summary": "The borrower demonstrates robust free cash flow generation of {{m:fcf_ttm}} and substantial cash reserves of {{m:cash}}.",
+"direction": "positive",
+"evidence_ids": [
+"P3",
+"P6"
+]
+}
+]
+},
+"bef0802b92ea387e63edc3e01e37da286b60877f651da9828fd27a302667853d": {
+"findings": [
+{
+"flag_code": "CURRENT_RATIO_LOW",
+"summary": "The current ratio of {{m:current_ratio}} is below the policy minimum of {{m:policy_min_current_ratio}} for this sector group, but large retailers often run current ratios near one due to seasonal inventory builds [Q1] [Q2].",
+"direction": "negative",
+"evidence_ids": [
+"Q1",
+"Q2"
+]
+}
+],
+"going_concern": "not_found",
+"going_concern_evidence_ids": [],
+"notch": 0,
+"notch_reason_code": "none",
+"notch_rationale": "No notch adjustment is warranted given the strong coverage and leverage metrics.",
+"notch_evidence_ids": [],
+"caution": "add_conditions",
+"caution_rationale": "Add a current-ratio exception and conditions for liquidity management given that the current ratio is below the group minimum during the seasonal inventory build.",
+"caution_evidence_ids": [
+"Q2"
+],
+"risks": [
+{
+"flag_code": "CURRENT_RATIO_LOW",
+"summary": "Current ratio of {{m:current_ratio}} falls below the group minimum threshold of {{m:policy_min_current_ratio}} [Q1].",
+"direction": "negative",
+"evidence_ids": [
+"Q1"
+]
+}
+],
+"mitigants": [
+{
+"flag_code": null,
+"summary": "The borrower maintains robust free cash flow of {{m:fcf_ttm}} and conservative pro forma leverage of {{m:leverage_pf}}, which provides strong overall credit support.",
+"direction": "positive",
+"evidence_ids": [
+"P1",
+"P3"
+]
+}
+]
+},
+"c00df4a52751a06d2696a2c938d44813224ef44aa55984fb38b8e3ade137b278": {
+"is_credit_request": true,
+"borrower_query": "Rite Aid",
+"ticker": null,
+"amount_usd": 30000000.0,
+"tenor_years": 3,
+"facility_type": "revolving credit facility",
+"purpose": null,
+"currency": "USD",
+"as_of_date": "2022-10-16",
+"missing_fields": [],
+"clarifying_questions": [],
+"confidence": 1.0
+},
+"c32b9578f73c8f8c883356025330868b0b2b3ca076040bf60d1b1264cb385282": {
+"content": "[]",
+"tool_calls": [
+{
+"name": "search_filing",
+"args": {
+"item": "10Q_MDA",
+"k": 4,
+"query": "EBITDA liquidity negative operating cash flow"
+},
+"id": "call_3496190901119639999"
+}
+]
+},
+"d598fe993a9a826a6523a8e77cdd3fd7ff42d7cac7e50367070bae948f2564fc": {
+"verdicts": [
+{
+"claim_id": "findings[0]",
+"verdict": "supported",
+"reason": "Metrics show current ratio 0.94x and policy minimum 1.10x, confirming it falls below the threshold."
+},
+{
+"claim_id": "risks[0]",
+"verdict": "supported",
+"reason": "Metrics confirm ratio below minimum and Q1 text notes seasonal retailers often have ratios near one."
+},
+{
+"claim_id": "mitigants[0]",
+"verdict": "supported",
+"reason": "Management statement explicitly says operating cash flows and credit facility capacity are adequate for obligations and working capital."
+}
+]
+},
+"d714c4030271e14030d215e259b99d48cc22db0f12011138e8fe3ea7a1380ba0": {
+"content": "[{\"type\": \"text\", \"text\": \"Target Corp shows a current ratio of {{m:current_ratio}}, which is below the policy minimum of {{m:policy_min_current_ratio}}, triggering the CURRENT_RATIO_LOW advisory flag [Q1]. However, credit policy notes that seasonal working-capital businesses such as large retailers frequently operate with current ratios near one and may receive an exception when supported by liquidity conditions, operating cash flow generation, and precedents [Q1] [Q2].\", \"extras\": {\"signature\": \"EqQBCqEBAVjVB3sFlp4fZs+jFAd0nalxo76sH20w5xTYvN8opIFY5a5Xj/eVVz1/WjMsAfejPJ6GNwLC18tjG5R/SJUi91EXPpyqPWF+W0edhPrIS40R4yKjDrn4T2KAZ0VI4zyCx/NzWDtF5FmLxsCTU8AJSYxFN+A6Lrj4DxmiQ0AOJ1GeIMEP59729r9J8xXUyT3lw/m4gktcAVy+33KPUolFvWY=\"}}]",
+"tool_calls": []
+},
+"d9faf82bb6971ef5c7ba21026dba5da0a945f07105621ce477554f5394c218d7": {
+"content": "[{\"type\": \"text\", \"text\": \"As of 2022-10-16, New Rite Aid, LLC presents negative TTM EBITDA ($-379.9M) [Q1] and negative operating and free cash flows ($-111.8M and $-322.8M, respectively) [P3]. Total debt stands at $3,242.2M against cash of $46.8M, while the Altman Z'' score is in the distress zone (-2.30) [Q2]. Operating cash flow was negatively impacted by working capital build, inflation, and timing of interest and bonus payments [P3]. Total liquidity as of the latest balance sheet date consisted of revolver borrowing capacity and invested cash [P4].\", \"extras\": {\"signature\": \"EqQBCqEBAVjVB3udcERYkIwlKtxI4OoCFCQGsMctaiyHOVaATiwMn+6rx8KKTmgSARuE9JOLOZC3Rwx0HRCXgGU7rxWWTam1xt1nXfVkJcvS1n2qRmBJpF85TqjdVPtJKLtF69SEE6ntb6/1UmDXkfs6LAAz1M+2KIgr5xeLMMWO+zOGx1LI4/xU43LHZDO4e0fKgC6w8keqdy1II5OG2KzFX3EHFTc=\"}}]",
+"tool_calls": []
+},
+"e20fcd0a086ce920c99af7cb45040b0adec4ba1ff51a5e13cfdf4e457c450fdc": {
+"content": "[]",
+"tool_calls": [
+{
+"name": "search_policy",
+"args": {
+"query": "negative EBITDA credit policy exception restructuring bankruptcy"
+},
+"id": "call_14707575511390949696"
+}
+]
+},
+"e655319751474b3eab7d9cfa8f441bbaf21887118e75f6edc5aaa266e96987ce": {
+"findings": [
+{
+"flag_code": "NEG_EBITDA",
+"summary": "The borrower reported negative trailing twelve month EBITDA of {{m:ebitda_ttm}}, representing an EBITDA margin of {{m:ebitda_margin}} [P1].",
+"direction": "negative",
+"evidence_ids": [
+"P1",
+"F3066"
+]
+}
+],
+"going_concern": "not_found",
+"going_concern_evidence_ids": [
+"P2"
+],
+"notch": 1,
+"notch_reason_code": "liquidity_stress",
+"notch_rationale": "Downgraded by one notch due to severe negative operating cash flow, negative free cash flow of {{m:fcf_ttm}}, and persistent negative EBITDA of {{m:ebitda_ttm}} placing substantial pressure on liquidity and overall credit profile.",
+"notch_evidence_ids": [
+"P3",
+"F2418"
+],
+"caution": "add_conditions",
+"caution_rationale": "Additional monitoring and covenants are required given the weak operating performance, negative free cash flow, and high leverage risks.",
+"caution_evidence_ids": [
+"P2",
+"P3"
+],
+"risks": [
+{
+"flag_code": "NEG_FCF",
+"summary": "Free cash flow is negative at {{m:fcf_ttm}} driven by operating cash flow of {{m:cfo_ttm}} and capital expenditures of {{m:capex_ttm}} [P3].",
+"direction": "negative",
+"evidence_ids": [
+"P3",
+"F2418"
+]
+},
+{
+"flag_code": "ALTMAN_DISTRESS",
+"summary": "The borrower exhibits an Altman Z'' score of {{m:altman_z2}}, placing it squarely in the distress zone.",
+"direction": "negative",
+"evidence_ids": [
+"P2"
+]
+},
+{
+"flag_code": null,
+"summary": "The borrower notes vulnerability to general adverse economic conditions, inflation, supply chain challenges, and rising interest rates [P2].",
+"direction": "negative",
+"evidence_ids": [
+"P2"
+]
+}
+],
+"mitigants": [
+{
+"flag_code": null,
+"summary": "Management believes that cash flow from operations alongside available borrowings under the revolver and other sources of liquidity will be adequate to meet working capital and debt service requirements [P2].",
+"direction": "positive",
+"evidence_ids": [
+"P2",
+"P4"
+]
+},
+{
+"flag_code": null,
+"summary": "The borrower maintains a current ratio of {{m:current_ratio}}, which is above the policy minimum current ratio of {{m:policy_min_current_ratio}} [P4].",
+"direction": "positive",
+"evidence_ids": [
+"P4"
+]
+}
+]
+},
+"eb585e743dddf73d7f0b6b14bc5a2fdf8cd2af1f4a565f0289c7ba6731146abe": {
+"content": "[]",
+"tool_calls": [
+{
+"name": "search_filing",
+"args": {
+"query": "liquidity and capital resources working capital current ratio",
+"item": "7"
+},
+"id": "call_16557265161355015413"
+}
+]
+},
+"f42c3cf977a120eaef7e39084d1213df7099a861cb9fc674d7e1b84151e44db1": {
+"content": "[]",
+"tool_calls": [
+{
+"name": "search_policy",
+"args": {
+"query": "current ratio working capital retail",
+"k": 2
+},
+"id": "call_3208611343128003905"
+}
+]
+},
+"f4c804c28c0e2460ffe16a1f9432d641fe375a65b22db3f32deb8713a228b847": {
+"findings": [
+{
+"flag_code": "NEG_EBITDA",
+"summary": "The borrower exhibits negative trailing twelve months EBITDA of {{m:ebitda_ttm}}, resulting in a negative EBITDA margin of {{m:ebitda_margin}} [F2264] [F2021] [F1099].",
+"direction": "negative",
+"evidence_ids": [
+"F2264",
+"F2021",
+"F1099"
+]
+}
+],
+"going_concern": "not_found",
+"going_concern_evidence_ids": [],
+"notch": 0,
+"notch_reason_code": "none",
+"notch_rationale": "No compelling reason under allowed criteria to adjust the base score from {{m:base_rating}}.",
+"notch_evidence_ids": [],
+"caution": "none",
+"caution_rationale": "",
+"caution_evidence_ids": [],
+"risks": [
+{
+"flag_code": "NEG_FCF",
+"summary": "Free cash flow for the trailing twelve months is negative at {{m:fcf_ttm}} driven by operating cash outflow of {{m:cfo_ttm}} and capital expenditures of {{m:capex_ttm}} [F1591].",
+"direction": "negative",
+"evidence_ids": [
+"F1591"
+]
+},
+{
+"flag_code": "REVENUE_DECLINE",
+"summary": "Latest fiscal year revenue growth experienced a significant decline of {{m:revenue_growth}} [F2264].",
+"direction": "negative",
+"evidence_ids": [
+"F2264"
+]
+}
+],
+"mitigants": [
+{
+"flag_code": null,
+"summary": "The current ratio stands at {{m:current_ratio}}, meeting the policy minimum current ratio of {{m:policy_min_current_ratio}} [Q1] [Q2].",
+"direction": "positive",
+"evidence_ids": [
+"Q1",
+"Q2"
+]
+}
+]
+},
+"f57dff587d1e5e5e0e7e1a0c426ee48b408db61d5ffec7d4ec27c9831564fc5e": {
+"content": "[{\"type\": \"text\", \"text\": \"Target Corp shows strong operating cash flows and liquidity from cash and credit facility capacity [P2, P6], but exhibits a current ratio below the group minimum policy threshold.\", \"extras\": {\"signature\": \"EqMBCqABAVjVB3vSTdLtEleTK2yE7GQk2Kf61D+sU1jDRLuN3uV/C/rf6HGMHzd7RVJYsko+rcW1iRiBpFrKBAY0ZDJrQVpf4kVZN1BTaW9CG3/htKMXnZoxKMG8Djr3A0RBOLFFTaDD0pvWr9aqOAmTM1/FG1gsUiF4oh2jocsWVryoJ+/osnaFDmSWSSC+YQb4Jtgnc2D+sfN7l6DUMQKgmqHK2A==\"}}]",
+"tool_calls": []
+},
+"f6bef5c30d300b0ab5ec661eef335d01d126daf16e9f9cc32c543f273a430bf7": {
+"executive_summary": "Target Corp (Retail-Variety Stores) requests a revolving credit facility of {{m:facility_amount}} with a tenor of {{m:tenor_years}}. The borrower displays trailing revenue of {{m:revenue_ttm}} and EBITDA of {{m:ebitda_ttm}}, generating an EBITDA margin of {{m:ebitda_margin}}. Pro forma leverage is {{m:leverage_pf}} with interest coverage of {{m:coverage_pf}}. A policy exception is requested for the current ratio of {{m:current_ratio}}, which falls below the policy minimum of {{m:policy_min_current_ratio}} [Q1] due to seasonal inventory builds ahead of the holiday quarter [Q2]. The credit carries a base rating of {{m:base_rating}} and final rating of {{m:final_rating}}. Enhanced monitoring with monthly management accounts is required.",
+"business_overview": "Target Corp operates in the Retail-Variety Stores sector within group C. The borrower follows a disciplined capital allocation strategy focused on investing in profitable growth opportunities, maintaining a competitive quarterly dividend, and returning excess cash through share repurchases [P3]. Management notes that sources of liquidity including operating cash flows, credit facility capacity, and capital market access will remain adequate for contractual obligations, working capital, planned capital expenditures, and strategic initiatives [P1].",
+"financial_analysis": "The company reports trailing revenue of {{m:revenue_ttm}}, revenue growth of {{m:revenue_growth}}, and trailing EBITDA of {{m:ebitda_ttm}} reflecting an EBITDA margin of {{m:ebitda_margin}}. Total debt stands at {{m:total_debt}} with cash holdings of {{m:cash}} and free cash flow of {{m:fcf_ttm}}. Pro forma leverage is {{m:leverage_pf}} and pro forma coverage is {{m:coverage_pf}}. Debt maturing in the next twelve months is {{m:maturities_next_12m}}. The Altman Z'' score is {{m:altman_z2}} and the current ratio is {{m:current_ratio}} [Q1].",
+"risks_and_mitigants": "The primary credit risk is the current ratio of {{m:current_ratio}}, which is below the policy minimum threshold of {{m:policy_min_current_ratio}} [Q1]. This reflects normal seasonal working capital dynamics for large retailers [Q1] during seasonal inventory accumulation ahead of the holiday quarter [Q2]. Mitigating factors include management's belief that liquidity sources such as operating cash flows and credit facility capacity are adequate to meet contractual obligations and working capital needs [P1]. Furthermore, covenant compliance is supported by maximum leverage of {{m:covenant_max_leverage}} and minimum coverage of {{m:covenant_min_coverage}}.",
+"structure_rationale": "The revolving credit facility is structured with an amount of {{m:facility_amount}} and a tenor of {{m:tenor_years}}. Pricing is set at an all-in rate of {{m:all_in_rate}} comprising a spread of {{m:spread}} over benchmark rates. Financial covenants include a maximum leverage limit of {{m:covenant_max_leverage}} and a minimum interest coverage limit of {{m:covenant_min_coverage}}. A policy exception for the current ratio below {{m:policy_min_current_ratio}} [Q1] is accommodated under seasonal retail guidelines [Q1], [Q2].",
+"recommendation_rationale": "The transaction is supported by stable earnings, robust operating cash flows, and manageable leverage of {{m:leverage_pf}}. Although the current ratio of {{m:current_ratio}} breaches the minimum policy threshold of {{m:policy_min_current_ratio}} [Q1], this is attributable to seasonal inventory builds [Q2]. Enhanced monitoring via monthly management accounts until the next annual review mitigates the policy exception risk. Approval levels required are L1 and L2, driven by amount size and policy exception."
+}
+}

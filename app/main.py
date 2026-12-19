@@ -55,7 +55,7 @@ def default_components(settings):
     graph = build_graph(sqlite_checkpointer(settings.checkpoint_path))
     booker = los_booker(settings.los_base_url)
 
-    def deps_factory():
+    def deps_factory(case=None):
         return Deps(provider=build_live_provider(settings), llm=gen, judge=judge, policy_index=pidx,
                     index_cache_dir=settings.cache_dir / "filing_index", book_fn=booker,
                     max_llm_calls=settings.max_llm_calls_per_run)
@@ -69,7 +69,15 @@ def create_app(components=None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        graph, store, deps_factory, pidx = components() if components else default_components(settings)
+        if components:
+            graph, store, deps_factory, pidx = components()
+        elif settings.offline_demo:
+            from app.demo import offline_components
+
+            graph, store, deps_factory, pidx = offline_components(settings)
+            log.info("offline_demo_mode", note="preset requests only; snapshots and recorded model responses")
+        else:
+            graph, store, deps_factory, pidx = default_components(settings)
         n = store.mark_interrupted()
         if n:
             log.warning("runs_marked_interrupted", count=n)
@@ -128,6 +136,7 @@ def create_app(components=None) -> FastAPI:
         checks["sec_user_agent"] = sec_identity_ok(settings.sec_user_agent)
         checks["llm_configured"] = bool(settings.llm_model and (settings.google_api_key or settings.groq_api_key))
         checks["fred_key"] = bool(settings.fred_api_key)
+        checks["offline_demo"] = settings.offline_demo
         ok = checks["db"] and checks["policy_index"]
         return JSONResponse({"ready": ok, "checks": checks}, status_code=200 if ok else 503)
 
@@ -137,6 +146,15 @@ def create_app(components=None) -> FastAPI:
 
     @app.post("/v1/credit-requests", status_code=202, dependencies=[Depends(auth)])
     async def create(req: NewRequest, request: Request):
+        if settings.offline_demo:
+            from app.demo import preset_for_text
+
+            preset = preset_for_text(req.request_text)
+            if preset is None:
+                raise HTTPException(422, "Offline demo mode: choose one of the preset requests (GET /v1/demo/presets)")
+            rid = await request.app.state.runner.start(preset["text"], req.requester_id, preset["as_of"],
+                                                       preset["snapshot"])
+            return {"run_id": rid, "status": "running"}
         rid = await request.app.state.runner.start(req.request_text, req.requester_id,
                                                    req.as_of_date.isoformat() if req.as_of_date else None)
         return {"run_id": rid, "status": "running"}
@@ -172,6 +190,13 @@ def create_app(components=None) -> FastAPI:
     def queue(request: Request, level: str = Query("L1", pattern="^L[12]$")):
         status = "awaiting_l1" if level == "L1" else "awaiting_l2"
         return {"level": level, "runs": request.app.state.store.list_runs(status)}
+
+    @app.get("/v1/demo/presets", dependencies=[Depends(auth)])
+    def presets():
+        from app.demo import PRESETS
+
+        return {"offline_demo": settings.offline_demo,
+                "presets": [{k: p[k] for k in ("id", "label", "text", "as_of")} for p in PRESETS]}
 
     @app.get("/v1/runs", dependencies=[Depends(auth)])
     def runs(request: Request):

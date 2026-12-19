@@ -103,12 +103,17 @@ def search_filing(w: Work, deps, state: dict, query: str, item: str = "any", k: 
     idx, ref = filing_index(deps, state, form_key)
     if idx is None:
         return {"error": f"no {form_key} filed on or before the as-of date", "retryable": False}
-    out = []
+    out, withheld = [], 0
     for p in idx.search(query, item=item, k=k):
-        eid, text, q = register_passage(w, deps, state, p, ref)
-        out.append({"id": eid, "form": ref["form"], "item": p["item"], "filed": ref["filing_date"], "text": text,
-                    "quarantined": q})
-    return {"passages": out}
+        if f"{ref['accession']}:{p['item']}:{p['chunk_index']}" in w.quarantined:
+            withheld += 1  # quarantined passages are never shown to the model, so they cannot be cited
+            continue
+        eid, text, _ = register_passage(w, deps, state, p, ref)
+        out.append({"id": eid, "form": ref["form"], "item": p["item"], "filed": ref["filing_date"], "text": text})
+    res: dict = {"passages": out}
+    if withheld:
+        res["note"] = f"{withheld} passage(s) withheld: quarantined for instruction-like text"
+    return res
 
 
 def search_policy(w: Work, deps, state: dict, query: str, k: int = 3) -> dict:

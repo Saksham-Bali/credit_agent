@@ -50,7 +50,19 @@ decide in code only and redrafts the memo only if the recommendation changes.
 
 Slides: `docs/slides/credit_agent.pptx`.
 
-## Quick start (one command)
+## Quick start: offline demo (no keys, no internet)
+
+```powershell
+.\start.ps1 -Offline
+```
+
+Starts everything in Docker and opens **http://localhost:8501** with nothing to configure or type. The website offers
+five prepared requests (Target, Rite Aid and Big Lots a year before their bankruptcies, JPMorgan out of scope, and a
+filing with an injected instruction). They run the real workflow on frozen SEC/FRED snapshots, replaying model
+responses recorded once with `python -m scripts.record_demo`. Reviews, approvals and booking work as normal. Free-text
+requests need live mode.
+
+## Quick start: live mode (one command)
 
 Prerequisites: Docker Desktop running, and a `.env` file: copy `.env.example` and fill the five values marked
 REQUIRED (free Gemini, Groq and FRED keys, an SEC contact line, and any API key string).

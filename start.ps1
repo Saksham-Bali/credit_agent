@@ -1,16 +1,19 @@
 # One command to start the whole service and open the reviewer website.
-#   .\start.ps1           -> Docker Compose (loan system + API + website), opens http://localhost:8501
-#   .\start.ps1 -Local    -> same three services without Docker, using the conda env "credit-agent"
-#   .\start.ps1 -Stop     -> stop the Docker services
-param([switch]$Local, [switch]$Stop)
+#   .\start.ps1 -Offline  -> offline demo: no API keys, no internet; preset requests on frozen data
+#   .\start.ps1           -> live mode with your API keys in .env (any request, live SEC/FRED data)
+#   add -Local to run without Docker (conda env "credit-agent"); .\start.ps1 -Stop stops the Docker services
+param([switch]$Local, [switch]$Stop, [switch]$Offline)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
 if (-not (Test-Path ".env")) {
     Copy-Item ".env.example" ".env"
-    Write-Host "Created .env from .env.example - fill in your keys, then run .\start.ps1 again." -ForegroundColor Yellow
-    exit 1
+    if (-not $Offline) {
+        Write-Host "Created .env from .env.example - fill in your keys, or run .\start.ps1 -Offline." -ForegroundColor Yellow
+        exit 1
+    }
 }
+$env:OFFLINE_DEMO = if ($Offline) { "on" } else { "off" }
 
 if ($Stop) { docker compose down; exit 0 }
 

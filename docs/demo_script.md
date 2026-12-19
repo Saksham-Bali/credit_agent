@@ -10,6 +10,8 @@ cd D:\incedo\credit-agent
 .\start.ps1                      # builds/starts everything and opens http://localhost:8501
 ```
 
+- No keys or no internet? Use `.\start.ps1 -Offline`: the same flow with five prepared requests (Target, Rite Aid,
+  Big Lots, JPMorgan, injected filing) on frozen data and recorded model responses.
 - Optional warm-up so the live run is quick: `python -m scripts.warm_cache TGT` (inside the conda env).
 - Have `docs/architecture.md` (diagram) and `eval/reports/latest.md` open in tabs.
 - Free-tier LLMs occasionally return server errors; if a run shows `llm_fallback` in degraded data, that is fine to

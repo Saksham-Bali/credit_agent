@@ -1,0 +1,7 @@
+# Snapshot for the offline demo preset "target" (Target Corporation as of 2024-12-01).
+cases:
+  - case_id: DEMO_TGT
+    cik: 27419
+    ticker: TGT
+    name: TARGET CORP
+    as_of: "2024-12-01"

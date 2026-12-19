@@ -49,11 +49,23 @@ st.sidebar.caption(DISCLAIMER)
 
 if page == "New request":
     st.header("New credit request")
-    text = st.text_area("Request", height=140, value="Target Corporation has asked for a $50 million, three-year "
-                        "revolving credit facility for working capital. Assess it under our policy, propose "
-                        "covenants and pricing, and draft the credit memo.")
-    use_date = st.checkbox("Assess as of a past date")
-    as_of = st.date_input("As-of date", value=date.today()) if use_date else None
+    _, demo = api("GET", "/v1/demo/presets")
+    offline = isinstance(demo, dict) and demo.get("offline_demo")
+    as_of = None
+    if offline:
+        st.info("Offline demo mode: runs on frozen SEC/FRED data with recorded model responses (no API keys or "
+                "internet needed). Choose one of the prepared requests.")
+        labels = {p["label"]: p for p in demo["presets"]}
+        choice = st.selectbox("Request", list(labels))
+        text = labels[choice]["text"]
+        st.text_area("Request text", value=text, height=90, disabled=True)
+        st.caption(f"Assessed as of {labels[choice]['as_of']}")
+    else:
+        text = st.text_area("Request", height=140, value="Target Corporation has asked for a $50 million, three-year "
+                            "revolving credit facility for working capital. Assess it under our policy, propose "
+                            "covenants and pricing, and draft the credit memo.")
+        use_date = st.checkbox("Assess as of a past date")
+        as_of = st.date_input("As-of date", value=date.today()) if use_date else None
     if st.button("Submit", type="primary"):
         code, body = api("POST", "/v1/credit-requests", json={"request_text": text, "requester_id": "rm_demo",
                                                               **({"as_of_date": as_of.isoformat()} if as_of else {})})

@@ -117,8 +117,9 @@ class LLMGateway:
 
     def __init__(self, chain: list[str], rpm: int = 10, cache: ResponseCache | None = None,
                  model_factory: Callable | None = None, sleep: Callable[[float], None] = time.sleep,
-                 retries: int = 3, max_backoff: float = 20.0):
+                 retries: int = 3, max_backoff: float = 20.0, replay_only: bool = False):
         self.chain = [c for c in chain if c]
+        self.replay_only = replay_only
         self.rpm = rpm
         self.cache = cache or ResponseCache(None)
         self.model_factory = model_factory or _default_factory
@@ -193,6 +194,11 @@ class LLMGateway:
             raise RunFailure("llm_quota_exhausted", str(last)[:200])
         raise RunFailure("llm_unavailable", str(last)[:200] if last else "no model configured")
 
+    def _replay_miss(self, node: str) -> None:
+        if self.replay_only:
+            raise RunFailure("offline_cache_miss", f"offline demo: no recorded model response for this {node} step; "
+                                                   "use one of the preset requests")
+
     @staticmethod
     def _key(kind: str, spec_chain: list[str], messages: list[dict], extra: str) -> str:
         blob = json.dumps({"k": kind, "c": spec_chain, "m": messages, "x": extra}, sort_keys=True, default=str)
@@ -206,6 +212,7 @@ class LLMGateway:
             CACHE_HITS.labels("llm").inc()
             self._budget(usage)
             return schema.model_validate(cached)
+        self._replay_miss(node or "structured")
         lc_msgs = _msgs_to_lc(messages)
         parsed = None
         for _attempt in range(2):  # one repair attempt with the validation error
@@ -246,6 +253,7 @@ class LLMGateway:
         if cached is not None:
             CACHE_HITS.labels("llm").inc()
             return cached
+        self._replay_miss("text")
         lc = _msgs_to_lc(messages)
         msg, spec = self._call_chain(lambda model, spec: model.invoke(lc), usage)
         self._account(usage, spec, msg)
@@ -261,6 +269,7 @@ class LLMGateway:
             CACHE_HITS.labels("llm").inc()
             self._budget(usage)
             return cached
+        self._replay_miss("investigate")
         self._budget(usage)
         lc = _msgs_to_lc(messages)
 

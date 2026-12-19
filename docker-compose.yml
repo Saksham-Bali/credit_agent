@@ -6,6 +6,7 @@ services:
     env_file: .env
     environment:
       LOS_BASE_URL: http://los:8001
+      OFFLINE_DEMO: ${OFFLINE_DEMO:-off}
       VAR_DIR: /data/var
       CACHE_DIR: /data/cache
     # Single Uvicorn worker: per-run locks and background tasks live in memory.
@@ -31,6 +32,7 @@ services:
     env_file: .env
     environment:
       API_BASE_URL: http://api:8000
+      OFFLINE_DEMO: ${OFFLINE_DEMO:-off}
     command: ["python", "-m", "streamlit", "run", "ui/app.py", "--server.port", "8501", "--server.address", "0.0.0.0",
               "--server.headless", "true"]
     ports: ["8501:8501"]

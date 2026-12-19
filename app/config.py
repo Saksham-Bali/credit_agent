@@ -41,6 +41,7 @@ class Settings(BaseSettings):
     otel_exporter_otlp_endpoint: str = ""
     access_code: str = ""
     daily_llm_call_cap: int = 300
+    offline_demo: bool = False  # OFFLINE_DEMO=on: preset requests, snapshots, recorded model responses
 
     @property
     def db_path(self) -> Path:
