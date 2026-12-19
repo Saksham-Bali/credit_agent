@@ -1,5 +1,4 @@
-"""Policy engine: eligibility, scorecard, notch, hard declines, refer rules, exceptions, recommendation
-. Pure functions; all thresholds come from policy.yaml."""
+"""Policy engine: eligibility, scorecard, notch, hard declines, refer rules, exceptions, recommendation. Pure functions; all thresholds come from policy.yaml."""
 
 from __future__ import annotations
 

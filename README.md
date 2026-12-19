@@ -52,7 +52,8 @@ Slides: `docs/slides/credit_agent.pptx`.
 
 ## Quick start (one command)
 
-Prerequisites: Docker Desktop running, and a `.env` with your keys (copy `.env.example`; see the comments in it).
+Prerequisites: Docker Desktop running, and a `.env` file: copy `.env.example` and fill the five values marked
+REQUIRED (free Gemini, Groq and FRED keys, an SEC contact line, and any API key string).
 
 ```powershell
 .\start.ps1
@@ -110,13 +111,17 @@ Place (2026); peers Ollie's, Diodes, Chewy, La-Z-Boy, Buckle.
 | LLM calls per run / latency p50 | 6.6 / 56 s |
 | Leak probe named the company | 5 of 10 |
 
-Naming the company (S3) changed no decision, so the outcomes are driven by the code-computed figures rather than the
-model's memory of these bankruptcies. Read with care: the sample is small, the policy engine alone also scores perfectly here, and the probe identified
-half of the blind companies. The agent's measurable contribution on this set is the cited investigation and the
-verified memo, not better accuracy than the rules. Full report: `eval/reports/latest.md`; failures and fixes:
-`docs/failure_analysis.md`; live smoke test: `eval/reports/smoke_latest.md`. Gold financials check: 37 of 39 figures for 4
-companies match the filed 10-K/10-Q statements within 0.5% (`python -m eval.gold_check`); the 2 misses are
-interest expense where the filer has no interest-expense tag and the pipeline falls back to cash interest paid.
+- **Memory is not driving decisions:** naming the company (S3) changed no decision; outcomes follow the
+  code-computed figures.
+- **Read with care:** the sample is small, the policy engine alone also scores perfectly here, and the probe
+  identified half of the blind companies. On this set the agent's contribution is the cited investigation and the
+  verified memo, not higher accuracy than the rules.
+- **Gold financials:** 37 of 39 figures for 4 companies match the filed 10-K/10-Q statements within 0.5%
+  (`python -m eval.gold_check`). The 2 misses are interest expense for filers without an interest-expense tag, where
+  the pipeline falls back to cash interest paid.
+
+Full report: `eval/reports/latest.md`. Failures and fixes: `docs/failure_analysis.md`. Live smoke test:
+`eval/reports/smoke_latest.md`.
 
 ## Research scripts
 
@@ -124,10 +129,12 @@ interest expense where the filer has no interest-expense tag and the pipeline fa
 |---|---|
 | `python -m scripts.peek TGT 2024-06-30` | Facts count, latest 10-K, Item 7 length, base rate |
 | `python -m scripts.metrics TGT 2024-06-30` | Full metric table and scorecard |
-| `python -m scripts.find_bankruptcy --ticker X` | 8-K Item 1.03 date and proposed as-of date |
+| `python -m scripts.find_candidates --start 2020-01-01` | Search EDGAR for 8-K Item 1.03 filings and verify each candidate |
+| `python -m scripts.find_bankruptcy --ticker X` | 8-K Item 1.03 date and proposed as-of date for one company |
 | `python -m scripts.suggest_peers --cik N --as-of D --candidates A,B,C` | Healthy peer filter |
 | `python -m scripts.init_lexicon CASE_ID` | Draft blind-mode scrub list |
 | `python -m scripts.build_snapshots` | Freeze evaluation snapshots |
+| `python -m scripts.gold_sheet D01 H01` | Prepare gold-financials check sheets |
 | `python -m scripts.warm_cache TGT JNJ` | Pre-index demo companies |
 
 ## Known limitations

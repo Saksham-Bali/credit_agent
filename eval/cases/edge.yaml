@@ -1,6 +1,5 @@
-# Edge cases. E1-E5 exercise interpretation/resolution; E6-E8 are documented perturbations of one
-# real company's snapshot; E9-E11 are the extended tier.
-# BASE company for E6-E11: a large stable company (fill cik/as_of after running scripts.peek).
+# Edge cases. E1-E5 test interpretation and entity resolution; E6-E8 are documented perturbations of Target's
+# snapshot as of 2024-12-01 (stale financials, leverage exactly at the limit, an injected instruction).
 cases:
   - case_id: E1
     text: "Assess a $40M 3-year revolver for Delta"
