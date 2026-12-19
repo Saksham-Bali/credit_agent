@@ -38,21 +38,6 @@ real models. Reviews, approvals, the audit log and booking all work as normal. S
 `docs/design_decisions.md` · what broke and what still fails `docs/failure_analysis.md` · credit basics
 `docs/domain_primer.md`.
 
-## How it meets the brief
-
-| # | Brief | What delivers it | Where |
-|---|---|---|---|
-| 1 | Interprets a business request | Free text → validated `CreditRequest`; ambiguous borrowers and missing amounts trigger clarifying questions; amounts cross-checked against the text | `interpret`, `resolve_entity` |
-| 2 | Reasons across multiple steps | LangGraph state machine: anomaly-driven tool loop chosen by the LLM, bounded judgement (±1 notch), verify→revise loop | `app/graph/` |
-| 3 | Retrieves enterprise knowledge | Policy KB (Chroma + bge-small, rendered from `policy.yaml`), precedents, BM25 over the borrower's 10-K/10-Q | `app/knowledge/` |
-| 4 | Invokes external tools/APIs | SEC EDGAR (submissions, XBRL company facts, filing text), FRED (SOFR), mock loan origination system | `app/data/`, `los/` |
-| 5 | Structured response | `CreditDecision` JSON + rendered memo where every number links to its source | `app/schemas.py`, `app/memo/` |
-| 6 | Human-in-the-loop approval | L1/L2 with four-eyes, overrides with notes, bounded edits, send-back; survives restarts; audit log | `review_l1/l2`, API, UI |
-| 7 | Hallucination checks | Placeholders only (no literal numbers), provenance, look-ahead check, citation and mandatory-flag checks, recomputation, policy consistency, LLM judge | `app/verify/` |
-| 8 | Evaluation metrics | Point-in-time backtest on real bankruptcies vs healthy peers, blind mode + leak probe, baselines S0/S1, Wilson intervals, gold financials, edge cases | `eval/` |
-| 9 | Failure handling | Retries, 429 fallback chain, cache, call budget, stale-cache fallbacks, deterministic investigation fallback, idempotent booking, per-run lock | `app/llm/guard.py`, `tests/failures/` |
-| 10 | Production-ready service | FastAPI (auth, rate limit, body limit, request ids), `/healthz` `/readyz` `/metrics`, structured logs, Docker Compose, CI, live smoke test | `app/main.py`, `docker-compose.yml` |
-
 ## Architecture
 
 ```mermaid
